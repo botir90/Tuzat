@@ -34,6 +34,9 @@ feed with a loud push, badges TOP/verified/on time from reviews, before/after ph
 
 ## Decisions
 
+- 2026-11-30: Test APK = EAS "preview" build (no Expo Go). It talks to the laptop over http (cleartext allowed via expo-build-properties; REMOVE when the API gets HTTPS on a real server in M7). The server address can be changed in Settings (test builds only, EXPO_PUBLIC_SERVER_SETTING=1).
+- 2026-11-30: .easignore sends apps/mobile/.env (public Yandex key) to EAS Build; apps/api/.env stays private.
+
 - 2026-11-30: "On time" badge = at least 5 reviews and 70%+ of them tagged "On time"; TOP = rating 4.8+ with 10+ reviews. Computed by the API.
 - 2026-11-30: Support ("Yordam markazi 24/7") opens a Telegram account; Botir's account @tuzat_uz.
 - 2026-11-30: Customer tabs: Home, Orders, Bonuses, My home; Settings open from My home.

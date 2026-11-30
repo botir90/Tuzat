@@ -8,6 +8,7 @@ import { useAuth } from '@/auth/store';
 import { BigButton } from '@/components/BigButton';
 import { Notice } from '@/components/Notice';
 import { Screen } from '@/components/Screen';
+import { ServerSetting } from '@/components/ServerSetting';
 import { currentLanguage } from '@/i18n';
 import { LANGUAGE_NATIVE_NAMES } from '@/i18n/resources';
 import { colors, fontSize } from '@/theme';
@@ -77,6 +78,7 @@ export default function SettingsScreen() {
       ) : (
         <Notice text={t('settings.notLoggedIn')} />
       )}
+      <ServerSetting />
     </Screen>
   );
 }

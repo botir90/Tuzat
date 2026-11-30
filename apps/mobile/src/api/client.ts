@@ -1,6 +1,6 @@
 import { apiErrorSchema, authTokensSchema, type ApiErrorCode } from '@usta/shared';
 import { tokenStorage } from '@/auth/token-storage';
-import { API_URL, REQUEST_TIMEOUT_MS } from '@/config';
+import { REQUEST_TIMEOUT_MS, getApiUrl } from '@/config';
 
 /** NETWORK_ERROR = no internet / server unreachable / timeout. */
 export type ClientErrorCode = ApiErrorCode | 'NETWORK_ERROR';
@@ -33,7 +33,7 @@ async function rawRequest(path: string, options: RequestOptions, token?: string)
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
   try {
-    return await fetch(`${API_URL}${path}`, {
+    return await fetch(`${getApiUrl()}${path}`, {
       method: options.method ?? 'GET',
       headers: {
         ...(options.body !== undefined ? { 'Content-Type': 'application/json' } : {}),

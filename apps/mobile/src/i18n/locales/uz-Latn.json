@@ -768,5 +768,14 @@
     "save": "Manzilni saqlash",
     "delete": "{{label}} manzilini o'chirish",
     "invalid": "Nomi va manzilni kiriting."
+  },
+  "server": {
+    "title": "Server manzili (test versiya)",
+    "hint": "Noutbukning IP manzili o'zgarsa, yangisini shu yerga yozing. Masalan: 10.21.103.216",
+    "address": "Server manzili",
+    "save": "Tekshirish va saqlash",
+    "ok": "Server topildi, manzil saqlandi.",
+    "bad": "Bu manzilda server javob bermadi. Noutbukda server yoqilganini va telefon shu hotspot'ga ulanganini tekshiring.",
+    "invalid": "Manzil noto'g'ri. Masalan: 10.21.103.216"
   }
 }

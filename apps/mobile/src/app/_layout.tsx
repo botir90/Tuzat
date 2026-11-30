@@ -10,6 +10,7 @@ import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
 import { useAuth } from '@/auth/store';
+import { loadServerUrl } from '@/config';
 import { initI18n } from '@/i18n';
 import { useLocation } from '@/location/store';
 import { listenForNotificationTaps } from '@/push/register';
@@ -35,11 +36,12 @@ export default function RootLayout() {
 
   useEffect(() => {
     // allSettled: show the app even if something failed (defaults are used then).
-    void Promise.allSettled([
-      initI18n(),
-      useAuth.getState().init(),
-      useLocation.getState().load(),
-    ]).then(() => setReady(true));
+    // The server address first (test APKs), then everything that talks to the server.
+    void loadServerUrl()
+      .then(() =>
+        Promise.allSettled([initI18n(), useAuth.getState().init(), useLocation.getState().load()]),
+      )
+      .then(() => setReady(true));
   }, []);
 
   // Tapping a notification opens the matching screen.

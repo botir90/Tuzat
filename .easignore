@@ -1,0 +1,40 @@
+# EAS Build uploads the repo with these rules INSTEAD of .gitignore.
+# Same as .gitignore, except the mobile app's public keys (EXPO_PUBLIC_*) are sent to the build.
+# NEVER allow apps/api/.env or any other secret here.
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+.expo/
+web-build/
+
+# Environment files (secrets)
+.env
+.env.*
+!.env.example
+# Mobile only: EXPO_PUBLIC_YANDEX_MAPS_KEY (it ends up inside the app anyway)
+!apps/mobile/.env
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Test coverage
+coverage/
+
+# Prisma generated client
+apps/api/src/generated/
+
+# Not needed to build the phone app (keeps the upload small)
+design/
