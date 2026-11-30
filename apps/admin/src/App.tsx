@@ -8,19 +8,32 @@ import { CatalogPage } from './pages/CatalogPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { LoginPage } from './pages/LoginPage';
 import { MastersPage } from './pages/MastersPage';
+import { MoneyPage } from './pages/MoneyPage';
+import { PromoPage } from './pages/PromoPage';
 import { RegionsPage } from './pages/RegionsPage';
 import { RequestsPage } from './pages/RequestsPage';
 import { UsersPage } from './pages/UsersPage';
 import { WaitlistPage } from './pages/WaitlistPage';
 
 export type PageId =
-  'dashboard' | 'masters' | 'requests' | 'cases' | 'users' | 'regions' | 'catalog' | 'waitlist';
+  | 'dashboard'
+  | 'masters'
+  | 'requests'
+  | 'cases'
+  | 'money'
+  | 'promo'
+  | 'users'
+  | 'regions'
+  | 'catalog'
+  | 'waitlist';
 
 const NAV: { id: PageId; label: string }[] = [
   { id: 'dashboard', label: 'Umumiy holat' },
   { id: 'masters', label: 'Ustalar' },
   { id: 'requests', label: 'Buyurtmalar' },
   { id: 'cases', label: 'Murojaatlar' },
+  { id: 'money', label: 'Pul: nizolar va balanslar' },
+  { id: 'promo', label: 'Promokodlar' },
   { id: 'users', label: 'Foydalanuvchilar' },
   { id: 'regions', label: 'Hududlar' },
   { id: 'catalog', label: 'Kategoriyalar va narxlar' },
@@ -90,6 +103,8 @@ export function App() {
         {page === 'masters' ? <MastersPage /> : null}
         {page === 'requests' ? <RequestsPage /> : null}
         {page === 'cases' ? <CasesPage /> : null}
+        {page === 'money' ? <MoneyPage /> : null}
+        {page === 'promo' ? <PromoPage /> : null}
         {page === 'users' ? <UsersPage /> : null}
         {page === 'regions' ? <RegionsPage /> : null}
         {page === 'catalog' ? <CatalogPage /> : null}
