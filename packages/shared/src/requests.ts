@@ -113,6 +113,12 @@ export const createRequestSchema = z
     lng: z.number().min(55).max(74).optional(),
     desiredTime: z.enum(DESIRED_TIMES),
     scheduledAt: z.iso.datetime().optional(),
+    /** 24/7 emergency (home screen card): always "now", shown first to masters. */
+    isEmergency: z.boolean().default(false),
+  })
+  .refine((v) => !v.isEmergency || v.desiredTime === 'NOW', {
+    message: 'EMERGENCY_IS_NOW',
+    path: ['desiredTime'],
   })
   .refine((v) => Boolean(v.description) || v.photoKeys.length > 0 || Boolean(v.voiceKey), {
     message: 'DESCRIPTION_REQUIRED',
@@ -145,6 +151,7 @@ export const requestDtoSchema = z.object({
   lng: z.number().nullable(),
   desiredTime: z.enum(DESIRED_TIMES),
   scheduledAt: z.string().nullable(),
+  isEmergency: z.boolean(),
   createdAt: z.string(),
   expiresAt: z.string(),
   offerCount: z.number().int(),

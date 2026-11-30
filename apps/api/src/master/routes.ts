@@ -246,13 +246,13 @@ export function registerMasterRoutes(app: FastifyInstance, ctx: AppContext): voi
 
   // ---------- Feed and offers ----------
 
-  /** New requests in my categories and districts, newest first. */
+  /** New requests in my categories and districts: emergencies first, then newest first. */
   app.get('/master/feed', async (request): Promise<FeedItemDto[]> => {
     const { user, profile } = await requireWorkingMaster(request);
     await expireOldRequests(prisma, ctx.now());
     const rows = await prisma.request.findMany({
       where: visibleRequestsWhere(user.id, profile),
-      orderBy: { createdAt: 'desc' },
+      orderBy: [{ isEmergency: 'desc' }, { createdAt: 'desc' }],
       take: 50,
       include: { ...requestInclude, offers: true },
     });
@@ -408,11 +408,13 @@ export async function notifyMastersAboutRequest(ctx: AppContext, requestId: stri
   await notifyUsers(
     ctx,
     masters.map((m) => m.userId),
-    'newRequest',
+    request.isEmergency ? 'newEmergencyRequest' : 'newRequest',
     (language) => ({
       category: names(request.category)[language],
       district: names(request.district)[language],
     }),
     { type: 'feed', requestId },
+    // Emergencies ring loudly, like a call.
+    request.isEmergency ? { priority: 'high', channelId: 'calls' } : {},
   );
 }

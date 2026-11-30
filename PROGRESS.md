@@ -4,11 +4,11 @@ _Updated after every step. After a restarted conversation: read `CLAUDE.md`, `de
 
 ## Current milestone
 
-**M6.9 part B: 24/7 emergency, badges (on time), before/after photos, "My home" (Profile.html).**
+**M7 Release prep: empty/loading/error states, offline handling, admin pages (promo codes, disputes, balances), performance on a low-end phone, security review, EAS build, Play Store checklist.**
 
-M6.9 part A done (2026-11-23): bonuses (levels, cashback for online, +3 000 photo review), referral
-(30 000 both, Telegram share), promo codes (BIRINCHI seeded, admin API, home banner), promo and
-bonus (up to 50%) on the Payment screen; Bonuses tab.
+M6.9 done (2026-11-30): part A (bonuses, referrals, promo codes) + part B (24/7 emergency first in the
+feed with a loud push, badges TOP/verified/on time from reviews, before/after photos on Home,
+"My home": appliances with service reminders, active guarantee, favorite masters, saved addresses).
 
 ## Status by milestone
 
@@ -33,6 +33,10 @@ bonus (up to 50%) on the Payment screen; Bonuses tab.
 3. When the design arrives: rebuild screens M1 → M6 to match it, then continue M6.5.
 
 ## Decisions
+
+- 2026-11-30: "On time" badge = at least 5 reviews and 70%+ of them tagged "On time"; TOP = rating 4.8+ with 10+ reviews. Computed by the API.
+- 2026-11-30: Support ("Yordam markazi 24/7") opens a Telegram account; the address is a placeholder (SUPPORT_TELEGRAM_URL) until Botir creates the real one.
+- 2026-11-30: Customer tabs: Home, Orders, Bonuses, My home; Settings open from My home.
 
 - 2026-11-23: Levels by finished orders: Bronze 0–4 (3%), Silver 5–14 (5%), Gold 15+ (7%). Order cashback only for online payments (CLAUDE.md 7a); in the cash pilot bonus comes from referrals (30 000) and photo reviews (+3 000).
 - 2026-11-23: Promo and bonus discounts are paid by the platform: the master still earns the full price; the discount is credited to the master's balance (negative owed = we owe the master). Commission is counted on the full labor.
@@ -76,6 +80,8 @@ bonus (up to 50%) on the Payment screen; Bonuses tab.
 2. **Guarantee and cash:** CLAUDE.md 7a says only online-paid jobs get the guarantee, but the pilot is cash-only. Proposal: cash jobs keep the guarantee until online payment is switched on.
 
 ## Botir must do
+
+- [ ] Create the support Telegram account and send its link (replaces SUPPORT_TELEGRAM_URL).
 
 - [x] Put the `design/` folder into the repo root.
 - [x] LiveKit Cloud account + project `usta`; keys in apps/api/.env (checked: API answers 200).

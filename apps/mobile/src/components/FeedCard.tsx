@@ -1,4 +1,4 @@
-import { Camera, Clock, MapPin } from 'lucide-react-native';
+import { Camera, Clock, MapPin, Siren } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { Image, StyleSheet, View } from 'react-native';
 import { formatSum, type FeedItemDto } from '@usta/shared';
@@ -25,6 +25,14 @@ export function FeedCard({ item, onOpen }: FeedCardProps) {
 
   return (
     <Card>
+      {item.isEmergency ? (
+        <View style={styles.urgent}>
+          <Siren size={16} color={colors.onPrimary} strokeWidth={2.2} />
+          <AppText variant="tiny" color="onPrimary" style={styles.bold}>
+            {t('emergency.feedTag')}
+          </AppText>
+        </View>
+      ) : null}
       <View style={styles.top}>
         <View style={styles.tag}>
           <AppText variant="caption" color="primary" style={styles.bold}>
@@ -118,6 +126,16 @@ const styles = StyleSheet.create({
     paddingVertical: 4,
   },
   bold: { fontFamily: fonts.bold },
+  urgent: {
+    alignSelf: 'flex-start',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    backgroundColor: colors.urgent,
+    borderRadius: radius.sm,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+  },
   text: { fontFamily: fonts.semibold, lineHeight: 22 },
   media: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   flex: { flex: 1 },

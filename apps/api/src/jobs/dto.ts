@@ -1,4 +1,4 @@
-import type { JobDto, MasterCard, PriceChangeDto } from '@usta/shared';
+import type { JobDto, MasterBadge, MasterCard, PriceChangeDto } from '@usta/shared';
 import type {
   GuaranteeClaim,
   Job,
@@ -27,7 +27,29 @@ export async function toMasterCard(
     ratingCount: p?.ratingCount ?? 0,
     completedJobsCount: p?.completedJobsCount ?? 0,
     verified: p?.verificationStatus === 'VERIFIED',
+    badges: p ? masterBadges(p) : [],
   };
+}
+
+/** Badge rules: earned from real reviews only. */
+export const TOP_RATING = 4.8;
+export const TOP_MIN_REVIEWS = 10;
+export const ON_TIME_MIN_REVIEWS = 5;
+export const ON_TIME_SHARE = 0.7;
+
+export function masterBadges(p: {
+  verificationStatus: string;
+  ratingAvg: number;
+  ratingCount: number;
+  onTimeCount: number;
+}): MasterBadge[] {
+  const badges: MasterBadge[] = [];
+  if (p.ratingAvg >= TOP_RATING && p.ratingCount >= TOP_MIN_REVIEWS) badges.push('TOP');
+  if (p.verificationStatus === 'VERIFIED') badges.push('VERIFIED');
+  if (p.ratingCount >= ON_TIME_MIN_REVIEWS && p.onTimeCount / p.ratingCount >= ON_TIME_SHARE) {
+    badges.push('ON_TIME');
+  }
+  return badges;
 }
 
 export const toPriceChangeDto = (pc: PriceChange): PriceChangeDto => ({

@@ -39,11 +39,13 @@ async function refreshMasterRating(tx: Prisma.TransactionClient, masterId: strin
     _avg: { stars: true },
     _count: { _all: true },
   });
+  const onTime = await tx.review.count({ where: { masterId, tags: { has: 'ON_TIME' } } });
   await tx.masterProfile.updateMany({
     where: { userId: masterId },
     data: {
       ratingAvg: Math.round((stats._avg.stars ?? 0) * 10) / 10,
       ratingCount: stats._count._all,
+      onTimeCount: onTime,
     },
   });
 }

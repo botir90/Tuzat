@@ -56,6 +56,10 @@ model User {
   payouts          Payout[]
   bonusEntries     BonusEntry[]
   promoRedemptions PromoRedemption[]
+  appliances       Appliance[]
+  savedAddresses   SavedAddress[]
+  favorites        FavoriteMaster[]  @relation("FavoritesOf")
+  favoritedBy      FavoriteMaster[]  @relation("FavoriteMasters")
 }
 
 // ---------- Catalog (M2) ----------
@@ -97,9 +101,10 @@ model District {
   lng        Float?
   sortOrder  Int          @default(0)
 
-  waitlist WaitlistEntry[]
-  requests Request[]
-  masters  MasterProfile[]
+  waitlist       WaitlistEntry[]
+  requests       Request[]
+  masters        MasterProfile[]
+  savedAddresses SavedAddress[]
 
   @@index([regionId])
 }
@@ -134,6 +139,7 @@ model Category {
   priceItems PriceItem[]
   waitlist   WaitlistEntry[]
   requests   Request[]
+  appliances Appliance[]
   masters    MasterProfile[]
 }
 
@@ -218,6 +224,8 @@ model Request {
   lng         Float?
   desiredTime DesiredTime
   scheduledAt DateTime?
+  /// 24/7 emergency: shown first to masters, time is always "now".
+  isEmergency Boolean       @default(false)
   status      RequestStatus @default(OPEN)
   createdAt   DateTime      @default(now())
   /// OPEN requests become EXPIRED after 24 h without a chosen master.
@@ -252,6 +260,8 @@ model MasterProfile {
   isAvailable        Boolean            @default(true)
   ratingAvg          Float              @default(0)
   ratingCount        Int                @default(0)
+  /// Reviews with the ON_TIME tag (for the "on time" badge).
+  onTimeCount        Int                @default(0)
   completedJobsCount Int                @default(0)
   createdAt          DateTime           @default(now())
   updatedAt          DateTime           @updatedAt
@@ -740,6 +750,53 @@ model PromoRedemption {
   createdAt   DateTime  @default(now())
 
   @@unique([promoCodeId, userId])
+}
+
+// ---------- "My home" (design/screens/Profile.html) ----------
+
+/// A home appliance with a service reminder ("gas boiler: check every 12 months").
+model Appliance {
+  id                 String    @id @default(cuid())
+  userId             String
+  user               User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  /// Which trade services it (opens the right request form).
+  categoryId         String
+  category           Category  @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  name               String
+  lastServiceAt      DateTime?
+  serviceEveryMonths Int       @default(12)
+  /// The push "service time" was sent for the current due date.
+  reminderSentAt     DateTime?
+  createdAt          DateTime  @default(now())
+
+  @@index([userId])
+}
+
+/// "Home", "Parents": addresses to pick quickly in a new request.
+model SavedAddress {
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  label      String
+  districtId String
+  district   District @relation(fields: [districtId], references: [id], onDelete: Cascade)
+  address    String
+  landmark   String?
+  lat        Float?
+  lng        Float?
+  createdAt  DateTime @default(now())
+
+  @@index([userId])
+}
+
+model FavoriteMaster {
+  userId    String
+  user      User     @relation("FavoritesOf", fields: [userId], references: [id], onDelete: Cascade)
+  masterId  String
+  master    User     @relation("FavoriteMasters", fields: [masterId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@id([userId, masterId])
 }
 
 /// Admin panel accounts. Separate from app users: they log in with a password, not SMS.

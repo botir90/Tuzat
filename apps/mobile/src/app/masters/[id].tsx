@@ -1,15 +1,17 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { Star } from 'lucide-react-native';
+import { Heart, Star } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
-import { Image, ScrollView, StyleSheet, View } from 'react-native';
+import { Image, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { formatSum } from '@usta/shared';
 import { errorMessage } from '@/api/errors';
 import { useAcceptOffer, useOffers } from '@/api/jobs';
+import { useIsFavorite, useToggleFavorite } from '@/api/myhome';
 import { useMasterPage } from '@/api/trust';
+import { useAuth } from '@/auth/store';
 import { AppText } from '@/components/AppText';
 import { Avatar } from '@/components/Avatar';
-import { Badge } from '@/components/Badge';
+import { MasterBadges } from '@/components/MasterBadges';
 import { PrimaryButton } from '@/components/buttons';
 import { Card } from '@/components/Card';
 import { Notice } from '@/components/Notice';
@@ -18,10 +20,6 @@ import { ReviewCard } from '@/components/ReviewCard';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { useLocalized } from '@/i18n/useLocalized';
 import { colors, radius, spacing } from '@/theme';
-
-/** Ratings at or above this, with enough reviews, earn the "TOP" badge. */
-const TOP_RATING = 4.8;
-const TOP_MIN_REVIEWS = 10;
 
 /**
  * A master's public page (design/screens/MasterProfile.html): badges, stats, about,
@@ -41,8 +39,33 @@ export default function MasterPageScreen() {
   const acceptOffer = useAcceptOffer(requestId ?? '');
   const offer = offers.data?.find((o) => o.id === offerId);
   const data = page.data;
+  const signedIn = useAuth((st) => st.status === 'signedIn');
+  const isFavorite = useIsFavorite(id).data?.favorite ?? false;
+  const toggleFavorite = useToggleFavorite(id);
 
-  const header = <ScreenHeader title={t('masterPage.title')} />;
+  const header = (
+    <View style={styles.headerRow}>
+      <View style={styles.flexHeader}>
+        <ScreenHeader title={t('masterPage.title')} />
+      </View>
+      {signedIn ? (
+        <Pressable
+          onPress={() => toggleFavorite.mutate(!isFavorite)}
+          accessibilityRole="button"
+          accessibilityLabel={isFavorite ? t('favorites.remove') : t('favorites.add')}
+          accessibilityState={{ selected: isFavorite }}
+          style={styles.heart}
+        >
+          <Heart
+            size={24}
+            color={isFavorite ? colors.danger : colors.text}
+            fill={isFavorite ? colors.danger : 'transparent'}
+            strokeWidth={2}
+          />
+        </Pressable>
+      ) : null}
+    </View>
+  );
   if (!data) {
     return (
       <SafeAreaView style={styles.safe}>
@@ -59,7 +82,6 @@ export default function MasterPageScreen() {
   }
 
   const { master } = data;
-  const isTop = master.ratingAvg >= TOP_RATING && master.ratingCount >= TOP_MIN_REVIEWS;
   const place = [
     data.categories[0] ? localized(data.categories[0].name) : null,
     data.districts[0] ? localized(data.districts[0]) : null,
@@ -89,10 +111,7 @@ export default function MasterPageScreen() {
               {place}
             </AppText>
           ) : null}
-          <View style={styles.badges}>
-            {isTop ? <Badge tone="gold" label={t('badges.top')} /> : null}
-            {master.verified ? <Badge tone="teal" label={t('badges.verified')} /> : null}
-          </View>
+          <MasterBadges badges={master.badges} center />
         </View>
 
         {/* Stats */}
@@ -206,6 +225,16 @@ function Stat({ value, label, star }: { value: string; label: string; star?: boo
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.bg },
   content: { padding: spacing.xl, paddingTop: spacing.xxl, gap: spacing.xl },
+  headerRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  flexHeader: { flex: 1 },
+  heart: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: colors.surface,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   hero: { alignItems: 'center', gap: spacing.sm },
   badges: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, justifyContent: 'center' },
   stats: { flexDirection: 'row', gap: 10 },

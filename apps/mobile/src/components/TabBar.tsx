@@ -40,7 +40,7 @@ const CUSTOMER_TABS: Tab<CustomerTab>[] = [
   { id: 'home', labelKey: 'tabs.home', href: '/customer', Icon: House },
   { id: 'orders', labelKey: 'tabs.orders', href: '/customer/requests', Icon: ClipboardList },
   { id: 'bonus', labelKey: 'tabs.bonus', href: '/customer/bonus', Icon: Gift },
-  { id: 'profile', labelKey: 'tabs.profile', href: '/settings', Icon: User },
+  { id: 'profile', labelKey: 'tabs.profile', href: '/customer/profile', Icon: User },
 ];
 
 /** Master (MasterFeed.html): Orders, My jobs, Earnings. Settings open from Earnings. */

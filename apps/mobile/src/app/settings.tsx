@@ -37,8 +37,7 @@ export default function SettingsScreen() {
   return (
     <Screen
       title={t('settings.title')}
-      tabBar={mode === 'MASTER' ? undefined : 'profile'}
-      back={mode === 'MASTER'}
+      back
       footer={
         <BigButton label={t('common.back')} variant="outline" onPress={() => router.back()} />
       }

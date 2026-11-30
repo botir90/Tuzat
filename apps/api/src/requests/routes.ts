@@ -102,6 +102,7 @@ export function registerRequestRoutes(app: FastifyInstance, ctx: AppContext): vo
         lng: body.lng ?? null,
         desiredTime: body.desiredTime,
         scheduledAt,
+        isEmergency: body.isEmergency,
         createdAt: now,
         expiresAt: new Date(now.getTime() + REQUEST_TTL_HOURS * 3_600_000),
       },

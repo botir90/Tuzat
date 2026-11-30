@@ -14,3 +14,4 @@ export * from './admin';
 export * from './chat';
 export * from './payments';
 export * from './growth';
+export * from './myhome';

@@ -29,7 +29,11 @@ function matches(category: CategoryDto, query: string): boolean {
 export default function ServicesScreen() {
   const { t } = useTranslation();
   const localized = useLocalized();
-  const { search: focusSearch } = useLocalSearchParams<{ search?: string }>();
+  const { search: focusSearch, emergency } = useLocalSearchParams<{
+    search?: string;
+    emergency?: string;
+  }>();
+  const isEmergency = emergency === '1';
   const districtId = useLocation((s) => s.districtId);
   const groups = useCategoryGroups();
   const categories = useCategories();
@@ -52,13 +56,19 @@ export default function ServicesScreen() {
       router.push('/location');
       return;
     }
+    // 24/7 emergency: straight to the request form, no price list in between.
+    if (isEmergency) {
+      router.push({ pathname: '/customer/request/new', params: { categoryId, emergency: '1' } });
+      return;
+    }
     router.push({ pathname: '/customer/category/[categoryId]', params: { categoryId } });
   }
 
   return (
     <SafeAreaView style={styles.safe}>
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-        <ScreenHeader title={t('services.title')} />
+        <ScreenHeader title={isEmergency ? t('emergency.pickTrade') : t('services.title')} />
+        {isEmergency ? <Notice tone="warning" text={t('emergency.servicesHint')} /> : null}
 
         <View style={styles.search}>
           <Search size={20} color={colors.textMuted} strokeWidth={2} />

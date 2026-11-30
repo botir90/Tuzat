@@ -105,7 +105,10 @@
     "promoTag": "AKSIYA",
     "promoCode": "Promokod: {{code}}",
     "callMaster": "Usta chaqirish",
-    "inviteTitle": "Do'stingizni taklif qiling"
+    "inviteTitle": "Do'stingizni taklif qiling",
+    "beforeAfter": "Ustalar ishi: oldin va keyin",
+    "before": "OLDIN",
+    "after": "KEYIN"
   },
   "master": {
     "title": "Usta paneli",
@@ -479,7 +482,7 @@
   "tabs": {
     "home": "Asosiy",
     "orders": "Buyurtmalar",
-    "profile": "Profil",
+    "profile": "Uyim",
     "feed": "Buyurtmalar",
     "myJobs": "Ishlarim",
     "settings": "Sozlamalar",
@@ -502,7 +505,10 @@
   "badges": {
     "top": "TOP USTA",
     "verified": "Tekshirilgan",
-    "onTime": "Vaqtida keladi"
+    "onTime": "Vaqtida keladi",
+    "TOP": "TOP USTA",
+    "VERIFIED": "Tekshirilgan",
+    "ON_TIME": "Vaqtida keladi"
   },
   "timeline": {
     "ACCEPTED": "Usta qabul qildi",
@@ -701,5 +707,66 @@
     "wayFriend": "Taklif qilingan do'st uchun",
     "halfNote": "Bonus bilan keyingi buyurtmaning 50% gacha qismini to'lash mumkin.",
     "cashbackOnlineNote": "Buyurtma uchun bonus Click yoki Payme orqali to'langanda beriladi."
+  },
+  "emergency": {
+    "title": "Shoshilinch usta, 24/7",
+    "homeText": "Suv toshdi? Tok yo'q? Yaqin atrofdagi ustalarga darhol xabar beramiz",
+    "pickTrade": "Qanday usta kerak?",
+    "servicesHint": "Shoshilinch so'rov: yaqin atrofdagi bo'sh ustalarga baland ovozli xabar boradi.",
+    "formHint": "Usta hozir kerak. So'rovingiz ustalar ro'yxatida birinchi turadi.",
+    "feedTag": "SHOSHILINCH"
+  },
+  "profile": {
+    "title": "Uyim",
+    "loginFirst": "Uy jihozlari, sevimli ustalar va manzillar uchun telefon raqamingiz bilan kiring.",
+    "noName": "Ism kiritilmagan",
+    "myHome": "Uyim",
+    "add": "+ Qo'shish",
+    "homeHint": "Uy jihozlaringizni qo'shing, xizmat vaqti kelganda eslatamiz.",
+    "serviceDue": "Xizmat vaqti keldi",
+    "nextService": "Keyingi xizmat: {{date}}",
+    "serviceUnknown": "Oxirgi xizmat noma'lum",
+    "call": "Chaqirish",
+    "activeGuarantees": "{{count}} ta faol kafolat",
+    "until": "{{date}} gacha",
+    "problemBack": "Muammo qaytdi?",
+    "favorites": "Sevimli ustalarim",
+    "addresses": "Manzillarim",
+    "history": "Buyurtmalar tarixi",
+    "language": "Til",
+    "support": "Yordam markazi",
+    "becomeMaster": "Usta bo'lib ishlash"
+  },
+  "appliance": {
+    "addTitle": "Jihoz qo'shish",
+    "editTitle": "Jihozni tahrirlash",
+    "name": "Nomi",
+    "namePlaceholder": "Masalan, gaz qozon",
+    "trade": "Qaysi usta xizmat ko'rsatadi",
+    "lastService": "Oxirgi xizmat qachon bo'lgan",
+    "keep": "O'zgarmasin",
+    "unknown": "Bilmayman",
+    "monthsAgo": "{{count}} oy oldin",
+    "every": "Qancha vaqtda bir tekshirish kerak",
+    "everyMonths": "{{count}} oyda",
+    "reminderNote": "Xizmat vaqti kelganda telefoningizga eslatma yuboramiz.",
+    "save": "Saqlash",
+    "delete": "O'chirish",
+    "invalid": "Jihoz nomini yozing va ustani tanlang."
+  },
+  "favorites": {
+    "empty": "Hali sevimli ustalar yo'q. Usta sahifasidagi yurakchani bosing.",
+    "add": "Sevimlilarga qo'shish",
+    "remove": "Sevimlilardan olib tashlash"
+  },
+  "addresses": {
+    "empty": "Saqlangan manzil yo'q. \"Uy\", \"Ota-onam\" kabi manzillarni qo'shing.",
+    "add": "Manzil qo'shish",
+    "label": "Nomi",
+    "labelPlaceholder": "Masalan, Uy",
+    "district": "Hudud: {{place}} (bosh sahifada o'zgartiriladi)",
+    "save": "Manzilni saqlash",
+    "delete": "{{label}} manzilini o'chirish",
+    "invalid": "Nomi va manzilni kiriting."
   }
 }

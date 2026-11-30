@@ -1,11 +1,22 @@
 import { router } from 'expo-router';
-import { ChevronDown, Gift, Mic, Search, ShieldCheck, Clock, Wallet } from 'lucide-react-native';
+import {
+  ChevronDown,
+  ChevronRight,
+  Gift,
+  Siren,
+  Mic,
+  Search,
+  ShieldCheck,
+  Clock,
+  Wallet,
+} from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Image, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { REFERRAL_BONUS, formatSum, type CategoryDto } from '@usta/shared';
 import { useCategories, usePopularServices, useTopMasters } from '@/api/catalog';
 import { useHomePromos } from '@/api/growth';
+import { useBeforeAfter } from '@/api/myhome';
 import { AppText } from '@/components/AppText';
 import { Card } from '@/components/Card';
 import { CategoryTile } from '@/components/CategoryTile';
@@ -35,6 +46,7 @@ export default function CustomerHome() {
   const popular = usePopularServices(regionId);
   const topMasters = useTopMasters(regionId);
   const promo = useHomePromos().data?.[0];
+  const beforeAfter = useBeforeAfter(regionId).data ?? [];
 
   function openCategory(category: Pick<CategoryDto, 'id'>) {
     // A price list needs a place: ask for the district first.
@@ -115,6 +127,31 @@ export default function CustomerHome() {
           </View>
         ) : null}
 
+        {/* 24/7 emergency */}
+        <Pressable
+          onPress={() =>
+            districtId
+              ? router.push({ pathname: '/customer/services', params: { emergency: '1' } })
+              : router.push('/location')
+          }
+          accessibilityRole="button"
+          accessibilityLabel={`${t('emergency.title')}. ${t('emergency.homeText')}`}
+          style={styles.emergency}
+        >
+          <View style={styles.emergencyIcon}>
+            <Siren size={26} color={colors.onPrimary} strokeWidth={2} />
+          </View>
+          <View style={styles.flex}>
+            <AppText variant="bodyStrong" color="urgentText" style={styles.extrabold}>
+              {t('emergency.title')}
+            </AppText>
+            <AppText variant="caption" style={styles.emergencyText}>
+              {t('emergency.homeText')}
+            </AppText>
+          </View>
+          <ChevronRight size={22} color={colors.urgentText} strokeWidth={2} />
+        </Pressable>
+
         {/* Trades */}
         <View style={styles.section}>
           <SectionHeader
@@ -187,6 +224,62 @@ export default function CustomerHome() {
           </View>
         ) : null}
 
+        {/* Before and after: real photos from finished jobs */}
+        {beforeAfter.length > 0 ? (
+          <View style={styles.section}>
+            <SectionHeader title={t('home.beforeAfter')} />
+            <ScrollView
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              contentContainerStyle={styles.carousel}
+              style={styles.carouselBleed}
+            >
+              {beforeAfter.map((item) => (
+                <Pressable
+                  key={item.jobId}
+                  onPress={() =>
+                    router.push({ pathname: '/masters/[id]', params: { id: item.masterId } })
+                  }
+                  accessibilityRole="button"
+                  style={styles.baCard}
+                >
+                  <View style={styles.baRow}>
+                    <View style={styles.baPhotoWrap}>
+                      <Image
+                        source={{ uri: item.beforeUrl }}
+                        style={styles.baPhoto}
+                        accessibilityLabel={t('home.before')}
+                      />
+                      <View style={[styles.baTag, styles.baTagBefore]}>
+                        <AppText variant="tiny" color="onPrimary" style={styles.extrabold}>
+                          {t('home.before')}
+                        </AppText>
+                      </View>
+                    </View>
+                    <View style={styles.baPhotoWrap}>
+                      <Image
+                        source={{ uri: item.afterUrl }}
+                        style={styles.baPhoto}
+                        accessibilityLabel={t('home.after')}
+                      />
+                      <View style={[styles.baTag, styles.baTagAfter]}>
+                        <AppText variant="tiny" color="onPrimary" style={styles.extrabold}>
+                          {t('home.after')}
+                        </AppText>
+                      </View>
+                    </View>
+                  </View>
+                  <AppText variant="caption" color="textSecondary" numberOfLines={1}>
+                    {[localized(item.categoryName), item.masterName, localized(item.districtName)]
+                      .filter(Boolean)
+                      .join(' · ')}
+                  </AppText>
+                </Pressable>
+              ))}
+            </ScrollView>
+          </View>
+        ) : null}
+
         {/* Invite a friend */}
         <Pressable
           onPress={() => router.push('/customer/bonus')}
@@ -230,6 +323,40 @@ export default function CustomerHome() {
 const styles = StyleSheet.create({
   flex: { flex: 1, gap: 6 },
   extrabold: { fontFamily: fonts.extrabold },
+  emergency: {
+    borderRadius: radius.xxxl,
+    backgroundColor: colors.urgentSoft,
+    borderWidth: 1.5,
+    borderColor: '#F6C4AA',
+    paddingVertical: 14,
+    paddingHorizontal: spacing.lg,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 14,
+  },
+  emergencyIcon: {
+    width: 48,
+    height: 48,
+    borderRadius: radius.xl,
+    backgroundColor: colors.urgent,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  emergencyText: { color: '#6B3A22' },
+  baCard: { width: 260, gap: spacing.sm },
+  baRow: { flexDirection: 'row', gap: spacing.sm },
+  baPhotoWrap: { flex: 1 },
+  baPhoto: { height: 130, borderRadius: radius.xl, backgroundColor: colors.primaryMuted },
+  baTag: {
+    position: 'absolute',
+    left: 8,
+    bottom: 8,
+    borderRadius: 6,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+  },
+  baTagBefore: { backgroundColor: '#3E4B49' },
+  baTagAfter: { backgroundColor: colors.primary },
   promo: {
     borderRadius: radius.hero,
     backgroundColor: colors.primary,

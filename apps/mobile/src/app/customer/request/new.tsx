@@ -7,6 +7,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { MAX_DESCRIPTION_LENGTH, formatSum, type DesiredTime } from '@usta/shared';
 import { useCategories, usePrices } from '@/api/catalog';
 import { errorMessage } from '@/api/errors';
+import { useAddresses } from '@/api/myhome';
 import { useCreateRequest } from '@/api/requests';
 import { uploadFile } from '@/api/uploads';
 import { useAuth } from '@/auth/store';
@@ -33,7 +34,13 @@ type Step = 'idle' | 'photos' | 'voice' | 'saving';
 export default function NewRequestScreen() {
   const { t } = useTranslation();
   const localized = useLocalized();
-  const { categoryId } = useLocalSearchParams<{ categoryId: string }>();
+  const { categoryId, emergency } = useLocalSearchParams<{
+    categoryId: string;
+    emergency?: string;
+  }>();
+  const isEmergency = emergency === '1';
+  const addresses = useAddresses();
+  const setLocation = useLocation((st) => st.setLocation);
   const draft = useDraft();
   const status = useAuth((s) => s.status);
   const { regionId, districtId } = useLocation();
@@ -66,7 +73,9 @@ export default function NewRequestScreen() {
       return t('request.describeRequired');
     }
     if (draft.address.trim().length < 3) return t('request.addressRequired');
-    if (draft.desiredTime === 'SCHEDULED' && !draft.scheduledAt) return t('request.timeRequired');
+    if (!isEmergency && draft.desiredTime === 'SCHEDULED' && !draft.scheduledAt) {
+      return t('request.timeRequired');
+    }
     return null;
   }
 
@@ -107,9 +116,12 @@ export default function NewRequestScreen() {
         landmark: draft.landmark.trim() || undefined,
         lat: draft.coords?.lat,
         lng: draft.coords?.lng,
-        desiredTime: draft.desiredTime,
+        desiredTime: isEmergency ? 'NOW' : draft.desiredTime,
+        isEmergency,
         scheduledAt:
-          draft.desiredTime === 'SCHEDULED' ? (draft.scheduledAt ?? undefined) : undefined,
+          !isEmergency && draft.desiredTime === 'SCHEDULED'
+            ? (draft.scheduledAt ?? undefined)
+            : undefined,
       });
       draft.reset();
       router.dismissAll();
@@ -147,6 +159,9 @@ export default function NewRequestScreen() {
               : undefined
           }
         />
+        {isEmergency ? (
+          <Notice tone="warning" title={t('emergency.title')} text={t('emergency.formHint')} />
+        ) : null}
 
         {/* 1. The problem */}
         <View style={styles.section}>
@@ -207,6 +222,32 @@ export default function NewRequestScreen() {
               </AppText>
             </View>
           </Pressable>
+          {/* Saved addresses ("Home", "Parents"): one tap fills the address. */}
+          {addresses.data && addresses.data.length > 0 ? (
+            <View style={styles.savedRow}>
+              {addresses.data.map((a) => (
+                <Pressable
+                  key={a.id}
+                  onPress={() => {
+                    draft.update({
+                      address: a.address,
+                      landmark: a.landmark ?? '',
+                      apartment: '',
+                      floor: '',
+                      coords: a.lat !== null && a.lng !== null ? { lat: a.lat, lng: a.lng } : null,
+                    });
+                    if (a.districtId !== districtId) void setLocation(a.regionId, a.districtId);
+                  }}
+                  accessibilityRole="button"
+                  style={styles.savedChip}
+                >
+                  <AppText variant="label" color="primary">
+                    {a.label}
+                  </AppText>
+                </Pressable>
+              ))}
+            </View>
+          ) : null}
           <Pressable onPress={() => router.push('/location')} accessibilityRole="link" hitSlop={8}>
             <AppText variant="caption" color="primary">
               {t('request.changeDistrict', { place: districtLabel ?? '—' })}
@@ -214,57 +255,59 @@ export default function NewRequestScreen() {
           </Pressable>
         </View>
 
-        {/* 3. The time */}
-        <View style={styles.section}>
-          <AppText variant="label">{t('request.step3')}</AppText>
-          <View style={styles.pills} accessibilityRole="radiogroup">
-            {timeOptions.map((option) => {
-              const selected = option.value === draft.desiredTime;
-              return (
-                <Pressable
-                  key={option.value}
-                  onPress={() => draft.update({ desiredTime: option.value, scheduledAt: null })}
-                  accessibilityRole="radio"
-                  accessibilityState={{ selected }}
-                  style={[styles.pill, selected && styles.pillSelected]}
-                >
-                  <AppText
-                    variant="label"
-                    color={selected ? 'primary' : 'text'}
-                    style={selected ? null : styles.semibold}
+        {/* 3. The time (an emergency is always "now") */}
+        {isEmergency ? null : (
+          <View style={styles.section}>
+            <AppText variant="label">{t('request.step3')}</AppText>
+            <View style={styles.pills} accessibilityRole="radiogroup">
+              {timeOptions.map((option) => {
+                const selected = option.value === draft.desiredTime;
+                return (
+                  <Pressable
+                    key={option.value}
+                    onPress={() => draft.update({ desiredTime: option.value, scheduledAt: null })}
+                    accessibilityRole="radio"
+                    accessibilityState={{ selected }}
+                    style={[styles.pill, selected && styles.pillSelected]}
                   >
-                    {option.label}
-                  </AppText>
-                </Pressable>
-              );
-            })}
+                    <AppText
+                      variant="label"
+                      color={selected ? 'primary' : 'text'}
+                      style={selected ? null : styles.semibold}
+                    >
+                      {option.label}
+                    </AppText>
+                  </Pressable>
+                );
+              })}
+            </View>
+            {draft.desiredTime === 'SCHEDULED' ? (
+              <>
+                <Chips
+                  label={t('request.day')}
+                  options={DAY_OFFSETS.map((offset) => ({
+                    value: String(offset),
+                    label: t(`request.dayOffset${offset}`),
+                  }))}
+                  value={day}
+                  onChange={(value) => {
+                    setDay(value);
+                    draft.update({ scheduledAt: null });
+                  }}
+                />
+                <Chips
+                  label={t('request.hour')}
+                  options={SLOT_HOURS.map((hour) => ({
+                    value: slotToIso(Number(day), hour),
+                    label: `${hour}:00`,
+                  }))}
+                  value={draft.scheduledAt}
+                  onChange={(scheduledAt) => draft.update({ scheduledAt })}
+                />
+              </>
+            ) : null}
           </View>
-          {draft.desiredTime === 'SCHEDULED' ? (
-            <>
-              <Chips
-                label={t('request.day')}
-                options={DAY_OFFSETS.map((offset) => ({
-                  value: String(offset),
-                  label: t(`request.dayOffset${offset}`),
-                }))}
-                value={day}
-                onChange={(value) => {
-                  setDay(value);
-                  draft.update({ scheduledAt: null });
-                }}
-              />
-              <Chips
-                label={t('request.hour')}
-                options={SLOT_HOURS.map((hour) => ({
-                  value: slotToIso(Number(day), hour),
-                  label: `${hour}:00`,
-                }))}
-                value={draft.scheduledAt}
-                onChange={(scheduledAt) => draft.update({ scheduledAt })}
-              />
-            </>
-          ) : null}
-        </View>
+        )}
       </ScrollView>
 
       <View style={styles.footer}>
@@ -316,6 +359,16 @@ const styles = StyleSheet.create({
   pressed: { backgroundColor: colors.primarySoft },
   flex: { flex: 1, gap: 2 },
   semibold: { fontFamily: fonts.semibold },
+  savedRow: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+  savedChip: {
+    minHeight: 40,
+    borderRadius: 20,
+    borderWidth: 1.5,
+    borderColor: '#B8D9D1',
+    backgroundColor: colors.surface,
+    paddingHorizontal: 14,
+    justifyContent: 'center',
+  },
   pills: { flexDirection: 'row', gap: spacing.sm },
   pill: {
     flex: 1,

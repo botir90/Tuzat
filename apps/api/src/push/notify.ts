@@ -11,6 +11,16 @@ const TEXTS = {
     'uz-Cyrl': { title: 'Янги буюртма', body: '{{category}} — {{district}}' },
     ru: { title: 'Новый заказ', body: '{{category}} — {{district}}' },
   },
+  newEmergencyRequest: {
+    'uz-Latn': { title: 'SHOSHILINCH: {{category}}', body: '{{district}} · hozir usta kerak' },
+    'uz-Cyrl': { title: 'ШОШИЛИНЧ: {{category}}', body: '{{district}} · ҳозир уста керак' },
+    ru: { title: 'СРОЧНО: {{category}}', body: '{{district}} · мастер нужен сейчас' },
+  },
+  applianceService: {
+    'uz-Latn': { title: '{{name}}: xizmat vaqti keldi', body: 'Ustani bir bosishda chaqiring.' },
+    'uz-Cyrl': { title: '{{name}}: хизмат вақти келди', body: 'Устани бир босишда чақиринг.' },
+    ru: { title: '{{name}}: пора на обслуживание', body: 'Вызовите мастера в одно касание.' },
+  },
   newOffer: {
     'uz-Latn': { title: 'Yangi taklif', body: "{{master}}: {{price}} so'm" },
     'uz-Cyrl': { title: 'Янги таклиф', body: '{{master}}: {{price}} сўм' },

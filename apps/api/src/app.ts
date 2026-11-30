@@ -14,6 +14,7 @@ import { registerRequestRoutes } from './requests/routes';
 import { registerHealthRoute, type DatabaseCheck } from './routes/health';
 import { registerChatRoutes } from './chat/routes';
 import { registerGrowthRoutes } from './growth/routes';
+import { registerMyHomeRoutes } from './myhome/routes';
 import { registerPaymentRoutes } from './payments/routes';
 import { registerTrustRoutes } from './trust/routes';
 import { registerUserRoutes } from './users/routes';
@@ -59,6 +60,7 @@ export function buildApp(ctx: AppContext, options: BuildAppOptions = {}): Fastif
   registerChatRoutes(app, ctx);
   registerPaymentRoutes(app, ctx);
   registerGrowthRoutes(app, ctx);
+  registerMyHomeRoutes(app, ctx);
 
   // Admin panel API (separate login, see src/admin/auth.ts)
   registerAdminAuthRoutes(app, ctx);

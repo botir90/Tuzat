@@ -28,3 +28,13 @@ describe('bonusAllowed', () => {
     expect(bonusAllowed(120_000, 0)).toBe(0);
   });
 });
+
+describe('nextServiceDate', async () => {
+  const { nextServiceDate } = await import('./myhome');
+  it('adds the service interval in months', () => {
+    expect(nextServiceDate(new Date('2026-03-01T00:00:00Z'), 12)?.toISOString()).toBe(
+      '2027-03-01T00:00:00.000Z',
+    );
+    expect(nextServiceDate(null, 6)).toBeNull();
+  });
+});

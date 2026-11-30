@@ -48,6 +48,7 @@ export async function toRequestDto(
     lng: options.revealAddress ? request.lng : null,
     desiredTime: request.desiredTime,
     scheduledAt: request.scheduledAt?.toISOString() ?? null,
+    isEmergency: request.isEmergency,
     createdAt: request.createdAt.toISOString(),
     expiresAt: request.expiresAt.toISOString(),
     offerCount: options.offerCount ?? request._count?.offers ?? 0,

@@ -1,6 +1,7 @@
 import { APP_NAME } from '@usta/shared';
 import { buildApp } from './app';
 import { createContext } from './context';
+import { remindAppliances } from './myhome/routes';
 import { sweepPayments } from './payments/service';
 import { createPrismaClient } from './db';
 import { loadEnv } from './env';
@@ -39,6 +40,8 @@ const expiryTimer = setInterval(
     expireOldRequests(prisma, new Date()).catch((error: unknown) => app.log.error(error));
     // Online payments: reminders and the automatic release after 24 h.
     sweepPayments(ctx).catch((error: unknown) => app.log.error(error));
+    // "My home": service reminders for appliances.
+    remindAppliances(ctx).catch((error: unknown) => app.log.error(error));
   },
   5 * 60 * 1000,
 );

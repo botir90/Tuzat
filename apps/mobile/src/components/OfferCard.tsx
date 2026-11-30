@@ -8,6 +8,7 @@ import { AppText } from './AppText';
 import { Avatar } from './Avatar';
 import { PrimaryButton, SecondaryButton } from './buttons';
 import { Card } from './Card';
+import { MasterBadges } from './MasterBadges';
 
 interface OfferCardProps {
   offer: CustomerOfferDto;
@@ -60,6 +61,7 @@ export function OfferCard({
               {t('offers.stats', { jobs: master.completedJobsCount, reviews: master.ratingCount })}
             </AppText>
           </View>
+          <MasterBadges badges={master.badges} />
         </View>
       </Pressable>
 
