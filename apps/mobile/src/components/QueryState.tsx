@@ -1,9 +1,11 @@
-import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
+import { AlertTriangle, WifiOff } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
+import { ActivityIndicator, StyleSheet, View } from 'react-native';
+import { ApiRequestError } from '@/api/client';
 import { errorMessage } from '@/api/errors';
-import { colors, fontSize, spacing } from '@/theme';
-import { BigButton } from './BigButton';
-import { Notice } from './Notice';
+import { colors, spacing } from '@/theme';
+import { AppText } from './AppText';
+import { EmptyState } from './EmptyState';
 
 interface QueryStateProps {
   isLoading: boolean;
@@ -12,7 +14,7 @@ interface QueryStateProps {
 }
 
 /**
- * Loading spinner or error message with a "Retry" button.
+ * Loading spinner, or an error card with one "Try again" button.
  * Returns null when data is ready, so screens can write:
  *   if (!data) return <QueryState ... />
  */
@@ -22,16 +24,20 @@ export function QueryState({ isLoading, error, onRetry }: QueryStateProps) {
     return (
       <View style={styles.center} accessibilityLiveRegion="polite">
         <ActivityIndicator size="large" color={colors.primary} />
-        <Text style={styles.text}>{t('common.loading')}</Text>
+        <AppText color="textMuted">{t('common.loading')}</AppText>
       </View>
     );
   }
   if (error) {
+    const offline = error instanceof ApiRequestError && error.code === 'NETWORK_ERROR';
     return (
-      <View style={styles.gap}>
-        <Notice tone="error" text={errorMessage(t, error)} />
-        <BigButton label={t('common.retry')} variant="outline" onPress={onRetry} />
-      </View>
+      <EmptyState
+        Icon={offline ? WifiOff : AlertTriangle}
+        tone={offline ? 'teal' : 'urgent'}
+        title={offline ? t('net.offlineTitle') : t('net.errorTitle')}
+        text={offline ? t('net.offlineText') : errorMessage(t, error)}
+        action={{ label: t('common.retry'), onPress: onRetry, outline: true }}
+      />
     );
   }
   return null;
@@ -39,6 +45,4 @@ export function QueryState({ isLoading, error, onRetry }: QueryStateProps) {
 
 const styles = StyleSheet.create({
   center: { alignItems: 'center', padding: spacing.xl, gap: spacing.md },
-  text: { fontSize: fontSize.body, color: colors.textMuted },
-  gap: { gap: spacing.md },
 });

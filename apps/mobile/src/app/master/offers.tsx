@@ -1,10 +1,11 @@
+import { Send } from 'lucide-react-native';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { formatSum } from '@usta/shared';
 import { useMyOffers } from '@/api/master';
 import { BigButton } from '@/components/BigButton';
 import { ListItem } from '@/components/ListItem';
-import { Notice } from '@/components/Notice';
+import { EmptyState } from '@/components/EmptyState';
 import { QueryState } from '@/components/QueryState';
 import { Screen } from '@/components/Screen';
 import { useLocalized } from '@/i18n/useLocalized';
@@ -27,7 +28,9 @@ export default function MyOffersScreen() {
         error={offers.error}
         onRetry={() => void offers.refetch()}
       />
-      {offers.data?.length === 0 ? <Notice text={t('master.offersEmpty')} /> : null}
+      {offers.data?.length === 0 ? (
+        <EmptyState Icon={Send} title={t('empty.offersTitle')} text={t('master.offersEmpty')} />
+      ) : null}
       {offers.data?.map((item) => (
         <ListItem
           key={item.id}

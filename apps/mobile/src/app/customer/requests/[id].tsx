@@ -1,3 +1,4 @@
+import { Hourglass } from 'lucide-react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Image, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
@@ -9,6 +10,7 @@ import { AppText } from '@/components/AppText';
 import { PrimaryButton, SecondaryButton } from '@/components/buttons';
 import { Card } from '@/components/Card';
 import { Notice } from '@/components/Notice';
+import { EmptyState } from '@/components/EmptyState';
 import { OfferCard } from '@/components/OfferCard';
 import { QueryState } from '@/components/QueryState';
 import { ScreenHeader } from '@/components/ScreenHeader';
@@ -91,7 +93,17 @@ export default function RequestDetailScreen() {
               onRetry={() => void offers.refetch()}
             />
             {offers.data?.length === 0 ? (
-              <Notice title={t('offers.waitingTitle')} text={t('offers.waiting')} />
+              <EmptyState
+                Icon={Hourglass}
+                title={t('offers.waitingTitle')}
+                text={t('offers.waiting')}
+                action={{
+                  label: t('common.refresh'),
+                  onPress: () => void offers.refetch(),
+                  loading: offers.isRefetching,
+                  outline: true,
+                }}
+              />
             ) : null}
             {acceptOffer.isError ? (
               <Notice tone="error" text={errorMessage(t, acceptOffer.error)} />

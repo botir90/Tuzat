@@ -1,3 +1,4 @@
+import { Inbox } from 'lucide-react-native';
 import { Redirect, router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Pressable, RefreshControl, ScrollView, StyleSheet, Switch, View } from 'react-native';
@@ -9,6 +10,7 @@ import { AppText } from '@/components/AppText';
 import { SecondaryButton } from '@/components/buttons';
 import { FeedCard } from '@/components/FeedCard';
 import { Notice } from '@/components/Notice';
+import { EmptyState } from '@/components/EmptyState';
 import { QueryState } from '@/components/QueryState';
 import { TabBar } from '@/components/TabBar';
 import { useLocalized } from '@/i18n/useLocalized';
@@ -113,7 +115,19 @@ export default function MasterHome() {
               error={feed.error}
               onRetry={() => void feed.refetch()}
             />
-            {feed.data?.length === 0 ? <Notice text={t('master.feedEmpty')} /> : null}
+            {feed.data?.length === 0 ? (
+              <EmptyState
+                Icon={Inbox}
+                title={t('empty.feedTitle')}
+                text={t('master.feedEmpty')}
+                action={{
+                  label: t('common.refresh'),
+                  onPress: () => void feed.refetch(),
+                  loading: feed.isRefetching,
+                  outline: true,
+                }}
+              />
+            ) : null}
             {feed.data?.map((item) => (
               <FeedCard
                 key={item.id}

@@ -1,10 +1,11 @@
+import { BriefcaseBusiness } from 'lucide-react-native';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { formatSum } from '@usta/shared';
 import { useJobs } from '@/api/jobs';
 import { useAuth } from '@/auth/store';
 import { ListItem } from '@/components/ListItem';
-import { Notice } from '@/components/Notice';
+import { EmptyState } from '@/components/EmptyState';
 import { QueryState } from '@/components/QueryState';
 import { Screen } from '@/components/Screen';
 import { useLocalized } from '@/i18n/useLocalized';
@@ -24,7 +25,9 @@ export default function JobsScreen() {
         error={jobs.error}
         onRetry={() => void jobs.refetch()}
       />
-      {jobs.data?.length === 0 ? <Notice text={t('jobs.empty')} /> : null}
+      {jobs.data?.length === 0 ? (
+        <EmptyState Icon={BriefcaseBusiness} title={t('empty.jobsTitle')} text={t('jobs.empty')} />
+      ) : null}
       {jobs.data?.map((job) => (
         <ListItem
           key={job.id}

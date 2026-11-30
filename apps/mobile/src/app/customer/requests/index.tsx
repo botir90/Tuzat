@@ -1,10 +1,11 @@
+import { ClipboardList } from 'lucide-react-native';
 import { Redirect, router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { useMyRequests } from '@/api/requests';
 import { useAuth } from '@/auth/store';
 import { BigButton } from '@/components/BigButton';
 import { ListItem } from '@/components/ListItem';
-import { Notice } from '@/components/Notice';
+import { EmptyState } from '@/components/EmptyState';
 import { QueryState } from '@/components/QueryState';
 import { Screen } from '@/components/Screen';
 import { useLocalized } from '@/i18n/useLocalized';
@@ -39,7 +40,14 @@ export default function MyRequestsScreen() {
         error={requests.error}
         onRetry={() => void requests.refetch()}
       />
-      {requests.data?.length === 0 ? <Notice text={t('requests.empty')} /> : null}
+      {requests.data?.length === 0 ? (
+        <EmptyState
+          Icon={ClipboardList}
+          title={t('empty.requestsTitle')}
+          text={t('requests.empty')}
+          action={{ label: t('home.callMaster'), onPress: () => router.push('/customer/services') }}
+        />
+      ) : null}
       {requests.data?.map((request) => (
         <ListItem
           key={request.id}

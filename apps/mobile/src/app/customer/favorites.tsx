@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { Star } from 'lucide-react-native';
+import { Heart, Star } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -8,7 +8,7 @@ import { AppText } from '@/components/AppText';
 import { Avatar } from '@/components/Avatar';
 import { Card } from '@/components/Card';
 import { MasterBadges } from '@/components/MasterBadges';
-import { Notice } from '@/components/Notice';
+import { EmptyState } from '@/components/EmptyState';
 import { QueryState } from '@/components/QueryState';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { useLocalized } from '@/i18n/useLocalized';
@@ -29,7 +29,9 @@ export default function FavoritesScreen() {
           error={favorites.error}
           onRetry={() => void favorites.refetch()}
         />
-        {favorites.data?.length === 0 ? <Notice text={t('favorites.empty')} /> : null}
+        {favorites.data?.length === 0 ? (
+          <EmptyState Icon={Heart} title={t('empty.favoritesTitle')} text={t('favorites.empty')} />
+        ) : null}
         {favorites.data?.map((m) => (
           <Pressable
             key={m.id}

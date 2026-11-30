@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { Info, Settings, Star } from 'lucide-react-native';
+import { Info, Settings, Star, Wallet } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -8,7 +8,7 @@ import { useMasterEarnings } from '@/api/master';
 import { useMasterBalance } from '@/api/payments';
 import { AppText } from '@/components/AppText';
 import { Card } from '@/components/Card';
-import { Notice } from '@/components/Notice';
+import { EmptyState } from '@/components/EmptyState';
 import { QueryState } from '@/components/QueryState';
 import { TabBar } from '@/components/TabBar';
 import { useLocalized } from '@/i18n/useLocalized';
@@ -147,7 +147,13 @@ export default function EarningsScreen() {
             </View>
 
             <AppText variant="h3">{t('earnings.recent')}</AppText>
-            {data.recent.length === 0 ? <Notice text={t('earnings.empty')} /> : null}
+            {data.recent.length === 0 ? (
+              <EmptyState
+                Icon={Wallet}
+                title={t('empty.earningsTitle')}
+                text={t('earnings.empty')}
+              />
+            ) : null}
             {data.recent.length > 0 ? (
               <Card style={styles.list}>
                 {data.recent.map((job, index) => {

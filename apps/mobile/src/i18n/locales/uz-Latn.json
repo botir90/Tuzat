@@ -777,5 +777,19 @@
     "ok": "Server topildi, manzil saqlandi.",
     "bad": "Bu manzilda server javob bermadi. Noutbukda server yoqilganini va telefon shu hotspot'ga ulanganini tekshiring.",
     "invalid": "Manzil noto'g'ri. Masalan: 10.21.103.216"
+  },
+  "net": {
+    "offline": "Internet yo'q. Ulanish tiklangach hammasi o'zi yangilanadi.",
+    "offlineTitle": "Internet yo'q",
+    "offlineText": "Telefoningiz internetga ulanganini tekshiring. Ulanish tiklangach ma'lumotlar o'zi yuklanadi.",
+    "errorTitle": "Nimadir xato ketdi"
+  },
+  "empty": {
+    "requestsTitle": "Hali buyurtma yo'q",
+    "jobsTitle": "Hali ish yo'q",
+    "feedTitle": "Hozircha yangi buyurtma yo'q",
+    "offersTitle": "Hali taklif yubormagansiz",
+    "earningsTitle": "Hali daromad yo'q",
+    "favoritesTitle": "Sevimli ustalar yo'q"
   }
 }
