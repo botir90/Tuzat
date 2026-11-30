@@ -1,8 +1,8 @@
 /**
  * The app name lives ONLY here (plus apps/mobile/app.json).
- * The final name is not chosen yet, so we use a placeholder.
+ * Chosen by Botir on 2026-11-30 (Telegram @tuzat_uz, GitHub botir90/Tuzat).
  */
-export const APP_NAME = 'APP_NAME';
+export const APP_NAME = 'Tuzat';
 
 /**
  * Support chat for customers and masters ("Yordam markazi 24/7").

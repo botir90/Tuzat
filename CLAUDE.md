@@ -1,6 +1,6 @@
-# APP_NAME: Project Brief for Claude Code
+# Tuzat: Project Brief for Claude Code
 
-> **The app name is not chosen yet.** Botir will choose it and tell you. Until then use the placeholder `APP_NAME`.
+> **The app name is Tuzat** (chosen by Botir on 2026-11-30; Telegram @tuzat_uz). In code it lives only in `APP_NAME` (`packages/shared/src/app.ts`) and `apps/mobile/app.json`.
 > Keep the name in **one place only** (a shared config constant + `app.json`), never hard-code it across screens, so renaming takes one change.
 > The final name must not copy or imitate any existing brand.
 > This file is the single source of truth for the project. Read it fully before doing any work.
