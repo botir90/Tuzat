@@ -5,6 +5,7 @@ import { StyleSheet, Text } from 'react-native';
 import { formatUzPhone, type SelectableRole } from '@usta/shared';
 import { errorMessage } from '@/api/errors';
 import { useAuth } from '@/auth/store';
+import { AccountActions } from '@/components/AccountActions';
 import { BigButton } from '@/components/BigButton';
 import { Notice } from '@/components/Notice';
 import { Screen } from '@/components/Screen';
@@ -78,6 +79,7 @@ export default function SettingsScreen() {
       ) : (
         <Notice text={t('settings.notLoggedIn')} />
       )}
+      <AccountActions />
       <ServerSetting />
     </Screen>
   );

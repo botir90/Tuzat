@@ -111,6 +111,7 @@ export const API_ERROR_CODES = [
   'PROMO_FIRST_ORDER_ONLY',
   'DISCOUNT_ALREADY_APPLIED',
   'REFERRAL_NOT_ALLOWED',
+  'ACTIVE_JOBS',
   'INTERNAL_ERROR',
 ] as const;
 export type ApiErrorCode = (typeof API_ERROR_CODES)[number];

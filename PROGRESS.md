@@ -34,6 +34,8 @@ feed with a loud push, badges TOP/verified/on time from reviews, before/after ph
 
 ## Decisions
 
+- 2026-11-30: "Delete my account" anonymizes (name, phone → deleted:<id>, addresses, appliances, push tokens, master profile) and keeps finished jobs/payments/reviews without the name; refused while a job or held money is open. Public pages /privacy and /account-deletion (3 languages) for the Play listing; a lawyer must review the text.
+
 - 2026-11-30: Brand (brand/, from Botir): icon black #111111 with white T + gold u; splash = logo on #111111. App green #0F6B5C matches the design; the brand gold #F7C548 is close to the design gold #F2B544 — screens keep design/theme.ts. Brand slogan "Buzildimi? Tuzatamiz." is the welcome tagline (ru: "Сломалось? Починим."); support stays @tuzat_uz (Botir, 2026-11-30).
 
 - 2026-11-30: Test APK = EAS "preview" build (no Expo Go). It talks to the laptop over http (cleartext allowed via expo-build-properties; REMOVE when the API gets HTTPS on a real server in M7). The server address can be changed in Settings (test builds only, EXPO_PUBLIC_SERVER_SETTING=1).
@@ -85,6 +87,8 @@ feed with a loud push, badges TOP/verified/on time from reviews, before/after ph
 2. **Guarantee and cash:** CLAUDE.md 7a says only online-paid jobs get the guarantee, but the pilot is cash-only. Proposal: cash jobs keep the guarantee until online payment is switched on.
 
 ## Botir must do
+
+- [ ] Lawyer: review the privacy policy text (apps/api/src/legal/texts.ts) together with data localization and the Click/Payme contract.
 
 - [x] Support Telegram account: @tuzat_uz (SUPPORT_TELEGRAM_URL).
 

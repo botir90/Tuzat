@@ -54,7 +54,8 @@
     "PROMO_ALREADY_USED": "Bu promokoddan allaqachon foydalangansiz.",
     "PROMO_FIRST_ORDER_ONLY": "Bu promokod faqat birinchi buyurtma uchun.",
     "DISCOUNT_ALREADY_APPLIED": "Bu buyurtmaga chegirma allaqachon qo'llangan.",
-    "REFERRAL_NOT_ALLOWED": "Bu kodni kiritib bo'lmaydi: o'z kodingiz yoki birinchi buyurtmangiz allaqachon bo'lgan."
+    "REFERRAL_NOT_ALLOWED": "Bu kodni kiritib bo'lmaydi: o'z kodingiz yoki birinchi buyurtmangiz allaqachon bo'lgan.",
+    "ACTIVE_JOBS": "Avval faol ishni tugating yoki bekor qiling. To'lov ushlab turilgan bo'lsa, u hal bo'lishini kuting."
   },
   "language": {
     "title": "Tilni tanlang",
@@ -791,5 +792,12 @@
     "offersTitle": "Hali taklif yubormagansiz",
     "earningsTitle": "Hali daromad yo'q",
     "favoritesTitle": "Sevimli ustalar yo'q"
+  },
+  "account": {
+    "privacy": "Maxfiylik siyosati",
+    "delete": "Hisobni o'chirish",
+    "deleteTitle": "Hisobni o'chirasizmi?",
+    "deleteText": "Ismingiz, telefon raqamingiz, manzillaringiz va jihozlaringiz o'chiriladi. Bonuslar ham yo'qoladi. Bajarilgan ishlar ismsiz qoladi. Buni qaytarib bo'lmaydi.",
+    "deleteConfirm": "Ha, o'chirish"
   }
 }

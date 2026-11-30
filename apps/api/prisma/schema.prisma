@@ -35,6 +35,8 @@ model User {
   referralCode String?   @unique
   /// Who invited this user (their code was entered once).
   referredById String?
+  /// "Delete my account": personal data removed, row kept for past jobs and payments.
+  deletedAt    DateTime?
   createdAt    DateTime  @default(now())
   updatedAt    DateTime  @updatedAt
 

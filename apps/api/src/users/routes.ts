@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { LANGUAGES, setRoleSchema, type AuthResponse, type UserDto } from '@usta/shared';
 import { requireUser } from '../auth/authenticate';
 import type { AppContext } from '../context';
+import { deleteAccount } from './delete-account';
 import { languageToDb, toUserDto } from './dto';
 
 const updateMeSchema = z.object({
@@ -11,6 +12,13 @@ const updateMeSchema = z.object({
 });
 
 export function registerUserRoutes(app: FastifyInstance, ctx: AppContext): void {
+  /** "Delete my account" (Google Play requirement). Refused while a job or money is open. */
+  app.delete('/me', async (request, reply) => {
+    const user = await requireUser(ctx, request);
+    await deleteAccount(ctx, user.id);
+    return reply.code(204).send();
+  });
+
   app.get('/me', async (request): Promise<UserDto> => {
     const user = await requireUser(ctx, request);
     return toUserDto(user);
