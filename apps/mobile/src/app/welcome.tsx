@@ -1,8 +1,7 @@
 import { router } from 'expo-router';
-import { Wrench } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { Image, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { APP_NAME, LANGUAGES, type Language, type SelectableRole } from '@usta/shared';
 import { useAuth } from '@/auth/store';
@@ -17,6 +16,10 @@ import { colors, fonts, spacing } from '@/theme';
  * First screen (design/screens/Main.html): logo, language, then
  * "I need a master" / "I am a master".
  */
+/** The Tuzat app icon (brand/icon.png). */
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const APP_ICON = require('../../assets/icon.png') as number;
+
 export default function WelcomeScreen() {
   const { t } = useTranslation();
   const setMode = useAuth((s) => s.setMode);
@@ -45,9 +48,12 @@ export default function WelcomeScreen() {
     <SafeAreaView style={styles.safe}>
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.brand}>
-          <View style={styles.logo} accessibilityElementsHidden importantForAccessibility="no">
-            <Wrench size={48} color={colors.onPrimary} strokeWidth={1.8} />
-          </View>
+          <Image
+            source={APP_ICON}
+            style={styles.logo}
+            accessibilityElementsHidden
+            importantForAccessibility="no"
+          />
           <AppText variant="display" style={styles.appName} accessibilityRole="header">
             {APP_NAME}
           </AppText>
@@ -104,14 +110,7 @@ const styles = StyleSheet.create({
     paddingBottom: 40,
   },
   brand: { alignItems: 'center', gap: spacing.lg },
-  logo: {
-    width: 88,
-    height: 88,
-    borderRadius: 26,
-    backgroundColor: colors.primary,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
+  logo: { width: 88, height: 88, borderRadius: 26 },
   appName: { fontSize: 30, letterSpacing: -0.5 },
   tagline: { fontSize: 17, lineHeight: 25, maxWidth: 300 },
   prompt: { marginTop: 56, fontFamily: fonts.semibold },
