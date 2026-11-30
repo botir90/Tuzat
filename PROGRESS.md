@@ -34,7 +34,7 @@ feed with a loud push, badges TOP/verified/on time from reviews, before/after ph
 
 ## Decisions
 
-- 2026-11-30: Brand (brand/, from Botir): icon black #111111 with white T + gold u; splash = logo on #111111. App green #0F6B5C matches the design; the brand gold #F7C548 is close to the design gold #F2B544 — screens keep design/theme.ts. Brand slogan: "Buzildimi? Tuzatamiz."
+- 2026-11-30: Brand (brand/, from Botir): icon black #111111 with white T + gold u; splash = logo on #111111. App green #0F6B5C matches the design; the brand gold #F7C548 is close to the design gold #F2B544 — screens keep design/theme.ts. Brand slogan "Buzildimi? Tuzatamiz." is the welcome tagline (ru: "Сломалось? Починим."); support stays @tuzat_uz (Botir, 2026-11-30).
 
 - 2026-11-30: Test APK = EAS "preview" build (no Expo Go). It talks to the laptop over http (cleartext allowed via expo-build-properties; REMOVE when the API gets HTTPS on a real server in M7). The server address can be changed in Settings (test builds only, EXPO_PUBLIC_SERVER_SETTING=1).
 - 2026-11-30: .easignore sends apps/mobile/.env (public Yandex key) to EAS Build; apps/api/.env stays private.
