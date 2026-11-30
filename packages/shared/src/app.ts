@@ -6,6 +6,6 @@ export const APP_NAME = 'APP_NAME';
 
 /**
  * Support chat for customers and masters ("Yordam markazi 24/7").
- * TODO(Botir): replace with the real support Telegram account before the pilot.
+ * Botir's support account @tuzat_uz (2026-11-30).
  */
-export const SUPPORT_TELEGRAM_URL = 'https://t.me/usta_support';
+export const SUPPORT_TELEGRAM_URL = 'https://t.me/tuzat_uz';

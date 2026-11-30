@@ -35,7 +35,7 @@ feed with a loud push, badges TOP/verified/on time from reviews, before/after ph
 ## Decisions
 
 - 2026-11-30: "On time" badge = at least 5 reviews and 70%+ of them tagged "On time"; TOP = rating 4.8+ with 10+ reviews. Computed by the API.
-- 2026-11-30: Support ("Yordam markazi 24/7") opens a Telegram account; the address is a placeholder (SUPPORT_TELEGRAM_URL) until Botir creates the real one.
+- 2026-11-30: Support ("Yordam markazi 24/7") opens a Telegram account; Botir's account @tuzat_uz.
 - 2026-11-30: Customer tabs: Home, Orders, Bonuses, My home; Settings open from My home.
 
 - 2026-11-23: Levels by finished orders: Bronze 0–4 (3%), Silver 5–14 (5%), Gold 15+ (7%). Order cashback only for online payments (CLAUDE.md 7a); in the cash pilot bonus comes from referrals (30 000) and photo reviews (+3 000).
@@ -81,7 +81,7 @@ feed with a loud push, badges TOP/verified/on time from reviews, before/after ph
 
 ## Botir must do
 
-- [ ] Create the support Telegram account and send its link (replaces SUPPORT_TELEGRAM_URL).
+- [x] Support Telegram account: @tuzat_uz (SUPPORT_TELEGRAM_URL).
 
 - [x] Put the `design/` folder into the repo root.
 - [x] LiveKit Cloud account + project `usta`; keys in apps/api/.env (checked: API answers 200).
