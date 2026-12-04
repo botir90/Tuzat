@@ -91,7 +91,7 @@ feed with a loud push, badges TOP/verified/on time from reviews, before/after ph
 ## Botir must do
 
 - [ ] Eskiz.uz: open an account (needs the company documents), submit the SMS template "Tuzat: tasdiqlash kodi 123456. Uni hech kimga aytmang.", then put ESKIZ_EMAIL / ESKIZ_PASSWORD into the server .env.
-- [ ] **Urgent:** free disk space on C: (only ~0.2 GB left on 2026-12-04; the database stops when it is full). Biggest win: Docker Desktop → Settings → Resources → Disk image location → move to D:.
+- [x] Docker disk moved to `D:Docker` (2026-12-04): C: has ~9 GB free again.
 
 - [ ] Lawyer: review the privacy policy text (apps/api/src/legal/texts.ts) together with data localization and the Click/Payme contract.
 
@@ -101,4 +101,3 @@ feed with a loud push, badges TOP/verified/on time from reviews, before/after ph
 - [x] LiveKit Cloud account + project `usta`; keys in apps/api/.env (checked: API answers 200).
 - [ ] Before the Play Store release: delete the LiveKit key APIBo4kQyx5ws4X and create a new one (it was shown in a chat screenshot). Also delete the unused key APIkgKgktjQMetu.
 - [ ] Before M6.7 real payments: MChJ, bank account, Click/Payme marketplace contract, lawyer check.
-- [ ] **Urgent:** free disk space on `C:` (0.4 GB left; Docker hangs when it is full). Move Docker's disk to `D:` (Docker Desktop → Settings → Resources → Disk image location). Optional: limit WSL memory.
