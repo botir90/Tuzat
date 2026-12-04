@@ -12,7 +12,10 @@ import { testDatabaseUrl } from './test-env';
 /** Remembers SMS messages instead of sending them, so tests can read the code. */
 export class FakeSms implements SmsSender {
   messages: { phone: string; text: string }[] = [];
+  /** Set to true to simulate the SMS provider being down. */
+  failing = false;
   async send(phone: string, text: string): Promise<void> {
+    if (this.failing) throw new Error('SMS provider is down');
     this.messages.push({ phone, text });
   }
 }

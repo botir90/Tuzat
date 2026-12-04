@@ -55,7 +55,8 @@
     "PROMO_FIRST_ORDER_ONLY": "Bu promokod faqat birinchi buyurtma uchun.",
     "DISCOUNT_ALREADY_APPLIED": "Bu buyurtmaga chegirma allaqachon qo'llangan.",
     "REFERRAL_NOT_ALLOWED": "Bu kodni kiritib bo'lmaydi: o'z kodingiz yoki birinchi buyurtmangiz allaqachon bo'lgan.",
-    "ACTIVE_JOBS": "Avval faol ishni tugating yoki bekor qiling. To'lov ushlab turilgan bo'lsa, u hal bo'lishini kuting."
+    "ACTIVE_JOBS": "Avval faol ishni tugating yoki bekor qiling. To'lov ushlab turilgan bo'lsa, u hal bo'lishini kuting.",
+    "SMS_FAILED": "SMS yuborib bo'lmadi. Bir ozdan keyin qayta urinib ko'ring."
   },
   "language": {
     "title": "Tilni tanlang",

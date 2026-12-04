@@ -34,6 +34,8 @@ feed with a loud push, badges TOP/verified/on time from reviews, before/after ph
 
 ## Decisions
 
+- 2026-12-04: SMS: EskizSmsSender (SMS_PROVIDER=eskiz + ESKIZ_EMAIL/PASSWORD/FROM). The only SMS text is otpSmsText() in apps/api/src/sms/sms.ts: "Tuzat: tasdiqlash kodi 123456. Uni hech kimga aytmang." It must be approved in the Eskiz cabinet. If sending fails the user sees SMS_FAILED and can retry at once (the unsent code is deleted).
+
 - 2026-11-30: "Delete my account" anonymizes (name, phone → deleted:<id>, addresses, appliances, push tokens, master profile) and keeps finished jobs/payments/reviews without the name; refused while a job or held money is open. Public pages /privacy and /account-deletion (3 languages) for the Play listing; a lawyer must review the text.
 
 - 2026-11-30: Brand (brand/, from Botir): icon black #111111 with white T + gold u; splash = logo on #111111. App green #0F6B5C matches the design; the brand gold #F7C548 is close to the design gold #F2B544 — screens keep design/theme.ts. Brand slogan "Buzildimi? Tuzatamiz." is the welcome tagline (ru: "Сломалось? Починим."); support stays @tuzat_uz (Botir, 2026-11-30).
@@ -87,6 +89,9 @@ feed with a loud push, badges TOP/verified/on time from reviews, before/after ph
 2. **Guarantee and cash:** CLAUDE.md 7a says only online-paid jobs get the guarantee, but the pilot is cash-only. Proposal: cash jobs keep the guarantee until online payment is switched on.
 
 ## Botir must do
+
+- [ ] Eskiz.uz: open an account (needs the company documents), submit the SMS template "Tuzat: tasdiqlash kodi 123456. Uni hech kimga aytmang.", then put ESKIZ_EMAIL / ESKIZ_PASSWORD into the server .env.
+- [ ] **Urgent:** free disk space on C: (only ~0.2 GB left on 2026-12-04; the database stops when it is full). Biggest win: Docker Desktop → Settings → Resources → Disk image location → move to D:.
 
 - [ ] Lawyer: review the privacy policy text (apps/api/src/legal/texts.ts) together with data localization and the Click/Payme contract.
 

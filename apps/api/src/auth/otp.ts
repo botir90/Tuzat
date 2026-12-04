@@ -1,6 +1,7 @@
 import type { OtpRequestResponse } from '@usta/shared';
 import type { PrismaClient } from '../generated/prisma/client';
 import { AppError } from '../lib/errors';
+import { otpSmsText } from '../sms/sms';
 import type { SmsSender } from '../sms/sms';
 import { hashOtp } from './crypto';
 
@@ -44,7 +45,7 @@ export class OtpService {
     if (sentLastHour >= OTP_MAX_PER_HOUR) throw new AppError('OTP_TOO_MANY_REQUESTS', 429);
 
     const code = this.opts.generateCode();
-    await prisma.otpCode.create({
+    const created = await prisma.otpCode.create({
       data: {
         phone,
         codeHash: hashOtp(this.opts.secret, phone, code),
@@ -52,7 +53,13 @@ export class OtpService {
         createdAt: current,
       },
     });
-    await this.opts.sms.send(phone, `Tasdiqlash kodi: ${code}`);
+    try {
+      await this.opts.sms.send(phone, otpSmsText(code));
+    } catch {
+      // Not sent: forget this code, so the user can ask again right away (no cooldown).
+      await prisma.otpCode.delete({ where: { id: created.id } }).catch(() => undefined);
+      throw new AppError('SMS_FAILED', 503);
+    }
 
     return { expiresInSeconds: OTP_TTL_SECONDS, resendAfterSeconds: OTP_RESEND_AFTER_SECONDS };
   }

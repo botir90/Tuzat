@@ -25,6 +25,19 @@ describe('auth', () => {
       expect(t.sms.messages).toEqual([{ phone: PHONE, text: expect.stringContaining('123456') }]);
     });
 
+    it('says clearly when the SMS could not be sent, and allows trying again at once', async () => {
+      t.sms.failing = true;
+      const failed = await requestOtp();
+      expect(failed.statusCode).toBe(503);
+      expect(failed.json()).toEqual({ error: { code: 'SMS_FAILED' } });
+
+      // No "wait a minute": the failed code was forgotten.
+      t.sms.failing = false;
+      const retry = await requestOtp();
+      expect(retry.statusCode).toBe(200);
+      expect(t.sms.messages[0]?.text).toMatch(/^Tuzat: tasdiqlash kodi \d{6}\./);
+    });
+
     it('rejects an invalid phone number', async () => {
       const res = await requestOtp('12345');
       expect(res.statusCode).toBe(400);

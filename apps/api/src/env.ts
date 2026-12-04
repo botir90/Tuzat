@@ -24,8 +24,13 @@ const envSchema = z.object({
   ADMIN_ORIGIN: z.string().default('http://localhost:5173'),
   REFRESH_TOKEN_TTL_DAYS: z.coerce.number().int().positive().default(30),
 
-  /** "console" prints OTP codes to the terminal (development). */
-  SMS_PROVIDER: z.enum(['console']).default('console'),
+  /** "console" prints OTP codes to the terminal (development); "eskiz" sends real SMS. */
+  SMS_PROVIDER: z.enum(['console', 'eskiz']).default('console'),
+  /** Eskiz.uz cabinet login (SMS_PROVIDER=eskiz). */
+  ESKIZ_EMAIL: z.string().optional(),
+  ESKIZ_PASSWORD: z.string().optional(),
+  /** Sender name approved in Eskiz; 4546 is Eskiz's default short number. */
+  ESKIZ_FROM: z.string().default('4546'),
   /** 'expo' sends real push notifications, 'log' prints them in the terminal. */
   PUSH_PROVIDER: z.enum(['expo', 'log']).default('expo'),
 
@@ -63,7 +68,12 @@ export function parseEnv(source: NodeJS.ProcessEnv): Env {
 }
 
 export function loadEnv(source: NodeJS.ProcessEnv = process.env): Env {
-  const result = envSchema.safeParse(source);
+  const result = envSchema
+    .refine((e) => e.SMS_PROVIDER !== 'eskiz' || (e.ESKIZ_EMAIL && e.ESKIZ_PASSWORD), {
+      message: 'SMS_PROVIDER=eskiz needs ESKIZ_EMAIL and ESKIZ_PASSWORD',
+      path: ['ESKIZ_EMAIL'],
+    })
+    .safeParse(source);
   if (!result.success) {
     console.error('Invalid environment variables:', z.prettifyError(result.error));
     process.exit(1);

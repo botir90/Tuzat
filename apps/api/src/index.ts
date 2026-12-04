@@ -7,6 +7,7 @@ import { createPrismaClient } from './db';
 import { loadEnv } from './env';
 import { expireOldRequests } from './requests/expire';
 import { ExpoPushSender, LogPushSender } from './push/push';
+import { EskizSmsSender } from './sms/eskiz';
 import { ConsoleSmsSender } from './sms/sms';
 import { S3Storage } from './storage/storage';
 
@@ -30,7 +31,17 @@ const push =
     ? new ExpoPushSender((message, error) => console.error(message, error ?? ''))
     : new LogPushSender();
 
-const ctx = createContext({ prisma, env, sms: new ConsoleSmsSender(), storage, push });
+const sms =
+  env.SMS_PROVIDER === 'eskiz'
+    ? new EskizSmsSender({
+        email: env.ESKIZ_EMAIL!,
+        password: env.ESKIZ_PASSWORD!,
+        from: env.ESKIZ_FROM,
+        log: (message) => console.error(message),
+      })
+    : new ConsoleSmsSender();
+
+const ctx = createContext({ prisma, env, sms, storage, push });
 
 const app = buildApp(ctx, { logger: true });
 

@@ -112,6 +112,7 @@ export const API_ERROR_CODES = [
   'DISCOUNT_ALREADY_APPLIED',
   'REFERRAL_NOT_ALLOWED',
   'ACTIVE_JOBS',
+  'SMS_FAILED',
   'INTERNAL_ERROR',
 ] as const;
 export type ApiErrorCode = (typeof API_ERROR_CODES)[number];
