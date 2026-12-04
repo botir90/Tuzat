@@ -63,8 +63,16 @@ export function registerMasterRoutes(app: FastifyInstance, ctx: AppContext): voi
       status: 'OPEN',
       expiresAt: { gt: ctx.now() },
       customerId: { not: userId },
-      categoryId: { in: profile.categories.map((c) => c.id) },
-      districtId: { in: profile.districts.map((d) => d.id) },
+      OR: [
+        // Normal requests: my trades in my districts, unless meant for one other master.
+        {
+          preferredMasterId: null,
+          categoryId: { in: profile.categories.map((c) => c.id) },
+          districtId: { in: profile.districts.map((d) => d.id) },
+        },
+        // "Call this master again": meant for me, wherever it is.
+        { preferredMasterId: userId },
+      ],
     };
   }
 
@@ -395,6 +403,20 @@ export async function notifyMastersAboutRequest(ctx: AppContext, requestId: stri
     include: { category: true, district: true },
   });
   if (!request) return;
+  if (request.preferredMasterId) {
+    await notifyUsers(
+      ctx,
+      [request.preferredMasterId],
+      'directRequest',
+      (language) => ({
+        category: names(request.category)[language],
+        district: names(request.district)[language],
+      }),
+      { type: 'feed', requestId },
+      { priority: 'high' },
+    );
+    return;
+  }
   const masters = await ctx.prisma.masterProfile.findMany({
     where: {
       verificationStatus: 'VERIFIED',

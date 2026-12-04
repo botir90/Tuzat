@@ -34,9 +34,12 @@ type Step = 'idle' | 'photos' | 'voice' | 'saving';
 export default function NewRequestScreen() {
   const { t } = useTranslation();
   const localized = useLocalized();
-  const { categoryId, emergency } = useLocalSearchParams<{
+  const { categoryId, emergency, masterId, masterName } = useLocalSearchParams<{
     categoryId: string;
     emergency?: string;
+    /** "Call this master again": only this master gets the request. */
+    masterId?: string;
+    masterName?: string;
   }>();
   const isEmergency = emergency === '1';
   const addresses = useAddresses();
@@ -118,6 +121,7 @@ export default function NewRequestScreen() {
         lng: draft.coords?.lng,
         desiredTime: isEmergency ? 'NOW' : draft.desiredTime,
         isEmergency,
+        masterId: masterId || undefined,
         scheduledAt:
           !isEmergency && draft.desiredTime === 'SCHEDULED'
             ? (draft.scheduledAt ?? undefined)
@@ -161,6 +165,13 @@ export default function NewRequestScreen() {
         />
         {isEmergency ? (
           <Notice tone="warning" title={t('emergency.title')} text={t('emergency.formHint')} />
+        ) : null}
+        {masterId ? (
+          <Notice
+            tone="safe"
+            title={t('callAgain.formTitle', { name: masterName || t('offers.master') })}
+            text={t('callAgain.formHint')}
+          />
         ) : null}
 
         {/* 1. The problem */}

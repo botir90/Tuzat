@@ -113,6 +113,7 @@ export const API_ERROR_CODES = [
   'REFERRAL_NOT_ALLOWED',
   'ACTIVE_JOBS',
   'SMS_FAILED',
+  'MASTER_NOT_AVAILABLE',
   'INTERNAL_ERROR',
 ] as const;
 export type ApiErrorCode = (typeof API_ERROR_CODES)[number];

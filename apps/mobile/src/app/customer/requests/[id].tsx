@@ -5,7 +5,7 @@ import { Image, RefreshControl, ScrollView, StyleSheet, View } from 'react-nativ
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { errorMessage } from '@/api/errors';
 import { useAcceptOffer, useOffers } from '@/api/jobs';
-import { useCancelRequest, useRequest } from '@/api/requests';
+import { useCancelRequest, useOpenToAll, useRequest } from '@/api/requests';
 import { AppText } from '@/components/AppText';
 import { PrimaryButton, SecondaryButton } from '@/components/buttons';
 import { Card } from '@/components/Card';
@@ -31,6 +31,7 @@ export default function RequestDetailScreen() {
   const isOpen = data?.status === 'OPEN';
   const offers = useOffers(id, isOpen);
   const acceptOffer = useAcceptOffer(id);
+  const openToAll = useOpenToAll(id);
   const goBack = () => (router.canGoBack() ? router.back() : router.replace('/customer/requests'));
 
   if (!data) {
@@ -82,6 +83,26 @@ export default function RequestDetailScreen() {
             tone={REQUEST_STATUS_TONE[data.status]}
             text={t(`requestStatusHint.${data.status}`)}
           />
+        ) : null}
+
+        {/* Sent to one master only ("call this master again"). */}
+        {isOpen && data.preferredMaster ? (
+          <Card style={styles.summary}>
+            <AppText variant="label">
+              {t('callAgain.sentTo', { name: data.preferredMaster.name ?? t('offers.master') })}
+            </AppText>
+            <AppText variant="caption" color="textSecondary">
+              {t('callAgain.openHint')}
+            </AppText>
+            {openToAll.isError ? (
+              <Notice tone="error" text={errorMessage(t, openToAll.error)} />
+            ) : null}
+            <SecondaryButton
+              label={t('callAgain.openToAll')}
+              loading={openToAll.isPending}
+              onPress={() => openToAll.mutate()}
+            />
+          </Card>
         ) : null}
 
         {/* Offers: compare and choose a master. */}

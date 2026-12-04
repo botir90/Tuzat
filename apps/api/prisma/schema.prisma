@@ -40,28 +40,29 @@ model User {
   createdAt    DateTime  @default(now())
   updatedAt    DateTime  @updatedAt
 
-  refreshTokens    RefreshToken[]
-  requests         Request[]         @relation("CustomerRequests")
-  masterProfile    MasterProfile?
-  offers           Offer[]           @relation("MasterOffers")
-  pushTokens       PushToken[]
-  customerJobs     Job[]             @relation("CustomerJobs")
-  masterJobs       Job[]             @relation("MasterJobs")
-  reviewsGiven     Review[]          @relation("ReviewsGiven")
-  reviewsReceived  Review[]          @relation("ReviewsReceived")
-  complaintsSent   Complaint[]       @relation("ComplaintsSent")
-  chatMessages     ChatMessage[]     @relation("ChatMessagesSent")
-  callsMade        Call[]            @relation("CallsMade")
-  callsReceived    Call[]            @relation("CallsReceived")
-  balance          MasterBalance?
-  balanceEntries   BalanceEntry[]
-  payouts          Payout[]
-  bonusEntries     BonusEntry[]
-  promoRedemptions PromoRedemption[]
-  appliances       Appliance[]
-  savedAddresses   SavedAddress[]
-  favorites        FavoriteMaster[]  @relation("FavoritesOf")
-  favoritedBy      FavoriteMaster[]  @relation("FavoriteMasters")
+  refreshTokens     RefreshToken[]
+  requests          Request[]         @relation("CustomerRequests")
+  masterProfile     MasterProfile?
+  offers            Offer[]           @relation("MasterOffers")
+  pushTokens        PushToken[]
+  customerJobs      Job[]             @relation("CustomerJobs")
+  masterJobs        Job[]             @relation("MasterJobs")
+  reviewsGiven      Review[]          @relation("ReviewsGiven")
+  reviewsReceived   Review[]          @relation("ReviewsReceived")
+  complaintsSent    Complaint[]       @relation("ComplaintsSent")
+  chatMessages      ChatMessage[]     @relation("ChatMessagesSent")
+  callsMade         Call[]            @relation("CallsMade")
+  callsReceived     Call[]            @relation("CallsReceived")
+  balance           MasterBalance?
+  balanceEntries    BalanceEntry[]
+  payouts           Payout[]
+  bonusEntries      BonusEntry[]
+  promoRedemptions  PromoRedemption[]
+  appliances        Appliance[]
+  savedAddresses    SavedAddress[]
+  favorites         FavoriteMaster[]  @relation("FavoritesOf")
+  favoritedBy       FavoriteMaster[]  @relation("FavoriteMasters")
+  preferredRequests Request[]         @relation("PreferredRequests")
 }
 
 // ---------- Catalog (M2) ----------
@@ -209,29 +210,32 @@ enum RequestStatus {
 
 /// A customer's repair request ("my faucet is leaking").
 model Request {
-  id          String        @id @default(cuid())
-  customerId  String
-  customer    User          @relation("CustomerRequests", fields: [customerId], references: [id], onDelete: Cascade)
-  categoryId  String
-  category    Category      @relation(fields: [categoryId], references: [id])
-  description String?
+  id                String        @id @default(cuid())
+  customerId        String
+  customer          User          @relation("CustomerRequests", fields: [customerId], references: [id], onDelete: Cascade)
+  categoryId        String
+  category          Category      @relation(fields: [categoryId], references: [id])
+  description       String?
   /// Storage keys (not URLs): download links are created on demand.
-  photoKeys   String[]
-  voiceKey    String?
-  districtId  String
-  district    District      @relation(fields: [districtId], references: [id])
-  address     String
-  landmark    String?
-  lat         Float?
-  lng         Float?
-  desiredTime DesiredTime
-  scheduledAt DateTime?
+  photoKeys         String[]
+  voiceKey          String?
+  districtId        String
+  district          District      @relation(fields: [districtId], references: [id])
+  address           String
+  landmark          String?
+  lat               Float?
+  lng               Float?
+  desiredTime       DesiredTime
+  scheduledAt       DateTime?
   /// 24/7 emergency: shown first to masters, time is always "now".
-  isEmergency Boolean       @default(false)
-  status      RequestStatus @default(OPEN)
-  createdAt   DateTime      @default(now())
+  isEmergency       Boolean       @default(false)
+  /// "Call this master again": only this master sees the request (until opened to all).
+  preferredMasterId String?
+  preferredMaster   User?         @relation("PreferredRequests", fields: [preferredMasterId], references: [id], onDelete: SetNull)
+  status            RequestStatus @default(OPEN)
+  createdAt         DateTime      @default(now())
   /// OPEN requests become EXPIRED after 24 h without a chosen master.
-  expiresAt   DateTime
+  expiresAt         DateTime
 
   offers Offer[]
   job    Job?

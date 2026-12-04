@@ -115,6 +115,8 @@ export const createRequestSchema = z
     scheduledAt: z.iso.datetime().optional(),
     /** 24/7 emergency (home screen card): always "now", shown first to masters. */
     isEmergency: z.boolean().default(false),
+    /** "Call this master again": send the request only to this master. */
+    masterId: z.string().min(1).optional(),
   })
   .refine((v) => !v.isEmergency || v.desiredTime === 'NOW', {
     message: 'EMERGENCY_IS_NOW',
@@ -152,6 +154,8 @@ export const requestDtoSchema = z.object({
   desiredTime: z.enum(DESIRED_TIMES),
   scheduledAt: z.string().nullable(),
   isEmergency: z.boolean(),
+  /** Set when the request went only to one master ("call this master again"). */
+  preferredMaster: z.object({ id: z.string(), name: z.string().nullable() }).nullable(),
   createdAt: z.string(),
   expiresAt: z.string(),
   offerCount: z.number().int(),

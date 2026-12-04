@@ -4,6 +4,7 @@ import type {
   ApplianceDto,
   BeforeAfterDto,
   FavoriteMasterDto,
+  MyMasterDto,
   SavedAddressDto,
   UpsertApplianceBody,
   UpsertSavedAddressBody,
@@ -110,5 +111,14 @@ export function useBeforeAfter(regionId: string | null) {
     queryKey: ['before-after', regionId],
     queryFn: () => api<BeforeAfterDto[]>(`/catalog/before-after${query}`, { auth: false }),
     staleTime: 10 * 60_000,
+  });
+}
+
+/** "Your masters": masters this customer finished jobs with. */
+export function useMyMasters() {
+  return useQuery({
+    queryKey: ['me', 'my-masters'],
+    queryFn: () => api<MyMasterDto[]>('/me/my-masters'),
+    enabled: useSignedIn(),
   });
 }

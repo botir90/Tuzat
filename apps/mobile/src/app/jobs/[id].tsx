@@ -1,5 +1,5 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { ChevronLeft, MapPin, MessageSquare, Phone } from 'lucide-react-native';
+import { ChevronLeft, MapPin, MessageSquare, Phone, RotateCcw } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Linking, Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
@@ -22,6 +22,7 @@ import { StatusTimeline } from '@/components/StatusTimeline';
 import { TextField } from '@/components/TextField';
 import { useLocalized } from '@/i18n/useLocalized';
 import { googleMapsUrl, yandexMapsUrl } from '@/jobs/links';
+import { callMasterAgain } from '@/requests/callAgain';
 import { formatDateTime } from '@/requests/schedule';
 import { colors, fonts, radius, spacing } from '@/theme';
 
@@ -418,6 +419,14 @@ function JobView({
               .join('\n')}
           />
         ))}
+        {/* The job went well: one tap to send the next request to the same master. */}
+        {!isMaster && job.status === 'DONE' ? (
+          <SecondaryButton
+            label={t('callAgain.button', { name: job.master.name ?? t('offers.master') })}
+            icon={<RotateCcw size={20} color={colors.primary} strokeWidth={2} />}
+            onPress={() => callMasterAgain(job.master, job.request.category.id)}
+          />
+        ) : null}
         {job.canClaimGuarantee ? (
           <SecondaryButton
             label={t('guarantee.button')}

@@ -88,3 +88,20 @@ export const beforeAfterDtoSchema = z.object({
   districtName: localizedTextSchema,
 });
 export type BeforeAfterDto = z.infer<typeof beforeAfterDtoSchema>;
+
+// ---------- "Your masters" (home screen) ----------
+
+/** A master the customer already used, with what they did last time. */
+export const myMasterDtoSchema = masterCardSchema.extend({
+  lastCategory: z.object({
+    id: z.string(),
+    name: localizedTextSchema,
+    icon: z.enum(CATEGORY_ICONS),
+    color: z.enum(CATEGORY_COLORS),
+  }),
+  lastJobAt: z.string(),
+  jobsTogether: z.number().int(),
+  /** false when the master stopped working (blocked, not verified, deleted). */
+  canCall: z.boolean(),
+});
+export type MyMasterDto = z.infer<typeof myMasterDtoSchema>;

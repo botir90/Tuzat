@@ -16,17 +16,19 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { REFERRAL_BONUS, formatSum, type CategoryDto } from '@usta/shared';
 import { useCategories, usePopularServices, useTopMasters } from '@/api/catalog';
 import { useHomePromos } from '@/api/growth';
-import { useBeforeAfter } from '@/api/myhome';
+import { useBeforeAfter, useMyMasters } from '@/api/myhome';
 import { AppText } from '@/components/AppText';
 import { Card } from '@/components/Card';
 import { CategoryTile } from '@/components/CategoryTile';
 import { MasterMiniCard } from '@/components/MasterMiniCard';
+import { MyMasterCard } from '@/components/MyMasterCard';
 import { QueryState } from '@/components/QueryState';
 import { SectionHeader } from '@/components/SectionHeader';
 import { TabBar } from '@/components/TabBar';
 import { useLocalized } from '@/i18n/useLocalized';
 import { useLocation } from '@/location/store';
 import { useLocationLabel } from '@/location/useLocationLabel';
+import { callMasterAgain } from '@/requests/callAgain';
 import { colors, fonts, radius, shadow, spacing } from '@/theme';
 
 /** How many trade tiles the home screen shows (two rows of four); the rest is in "All". */
@@ -47,6 +49,7 @@ export default function CustomerHome() {
   const topMasters = useTopMasters(regionId);
   const promo = useHomePromos().data?.[0];
   const beforeAfter = useBeforeAfter(regionId).data ?? [];
+  const myMasters = useMyMasters().data ?? [];
 
   function openCategory(category: Pick<CategoryDto, 'id'>) {
     // A price list needs a place: ask for the district first.
@@ -176,6 +179,28 @@ export default function CustomerHome() {
             ))}
           </View>
         </View>
+
+        {/* Your masters: the ones this customer already used */}
+        {myMasters.length > 0 ? (
+          <View style={styles.section}>
+            <SectionHeader title={t('callAgain.yourMasters')} />
+            <ScrollView
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              contentContainerStyle={styles.carousel}
+              style={styles.carouselBleed}
+            >
+              {myMasters.map((m) => (
+                <MyMasterCard
+                  key={m.id}
+                  master={m}
+                  onOpen={() => router.push({ pathname: '/masters/[id]', params: { id: m.id } })}
+                  onCallAgain={() => callMasterAgain(m, m.lastCategory.id)}
+                />
+              ))}
+            </ScrollView>
+          </View>
+        ) : null}
 
         {/* Top masters (only when there are some in this region) */}
         {topMasters.data && topMasters.data.length > 0 ? (

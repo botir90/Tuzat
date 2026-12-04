@@ -29,7 +29,7 @@
     "UPLOAD_NOT_FOUND": "Fayl yuklanmadi. Rasm yoki ovozni qayta qo'shib ko'ring.",
     "NOT_A_MASTER": "Bu bo'lim faqat ustalar uchun. Sozlamalarda usta rejimiga o'ting.",
     "MASTER_NOT_VERIFIED": "Profilingiz hali tasdiqlanmagan. Tasdiqlangach buyurtmalarni ko'rasiz.",
-    "MASTER_NOT_AVAILABLE": "Buyurtmalarni ko'rish uchun \"Buyurtma qabul qilyapman\" tugmasini yoqing.",
+    "MASTER_NOT_AVAILABLE": "Bu usta hozir ishlamayapti. So'rovni barcha ustalarga yuboring.",
     "REQUEST_NOT_OPEN": "Bu buyurtma endi ochiq emas: mijoz bekor qilgan yoki usta tanlagan.",
     "TOO_MANY_OFFERS": "Bu buyurtmaga allaqachon 5 ta taklif yuborilgan.",
     "OFFER_ALREADY_SENT": "Siz bu buyurtmaga taklif yuborgansiz.",
@@ -802,5 +802,18 @@
     "deleteTitle": "Hisobni o'chirasizmi?",
     "deleteText": "Ismingiz, telefon raqamingiz, manzillaringiz va jihozlaringiz o'chiriladi. Bonuslar ham yo'qoladi. Bajarilgan ishlar ismsiz qoladi. Buni qaytarib bo'lmaydi.",
     "deleteConfirm": "Ha, o'chirish"
+  },
+  "callAgain": {
+    "yourMasters": "Sizning ustalaringiz",
+    "button": "{{name}}ni yana chaqirish",
+    "short": "Yana chaqirish",
+    "fromProfile": "Shu ustaga so'rov yuborish",
+    "together": "{{count}} ta ish",
+    "unavailable": "Hozir ishlamayapti",
+    "formTitle": "So'rov faqat {{name}}ga yuboriladi",
+    "formHint": "Usta taklif yuborsa, uni tanlaysiz. Javob bo'lmasa, so'rovni barcha ustalarga ochishingiz mumkin.",
+    "sentTo": "So'rov faqat {{name}}ga yuborildi",
+    "openHint": "Usta javob bermayaptimi? So'rovni yaqin atrofdagi barcha mos ustalarga oching.",
+    "openToAll": "Barcha ustalarga yuborish"
   }
 }

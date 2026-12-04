@@ -64,6 +64,19 @@ export function registerRequestRoutes(app: FastifyInstance, ctx: AppContext): vo
     ]);
     if (!category || !category.isActive || !district) throw notFound();
     if (!district.region.isActive) throw new AppError('REGION_NOT_ACTIVE', 400);
+    // "Call this master again": the master must still be working with us.
+    if (body.masterId) {
+      const master = await prisma.masterProfile.findUnique({
+        where: { userId: body.masterId },
+        include: { user: true },
+      });
+      const working =
+        master &&
+        master.verificationStatus === 'VERIFIED' &&
+        !master.user.isBlocked &&
+        master.userId !== user.id;
+      if (!working) throw new AppError('MASTER_NOT_AVAILABLE', 409);
+    }
 
     let scheduledAt: Date | null = null;
     if (body.scheduledAt) {
@@ -103,19 +116,40 @@ export function registerRequestRoutes(app: FastifyInstance, ctx: AppContext): vo
         desiredTime: body.desiredTime,
         scheduledAt,
         isEmergency: body.isEmergency,
+        preferredMasterId: body.masterId ?? null,
         createdAt: now,
         expiresAt: new Date(now.getTime() + REQUEST_TTL_HOURS * 3_600_000),
       },
       include: requestInclude,
     });
 
-    // Tell matching masters (push). Runs in the background.
+    // Tell matching masters (push), or only the chosen master. Runs in the background.
     notifyInBackground(ctx, notifyMastersAboutRequest(ctx, created.id));
 
     const dto = await toRequestDto(created, storage, publicStorageEndpoint(ctx.env, request), {
       revealAddress: true,
     });
     return reply.code(201).send(dto);
+  });
+
+  /** The chosen master didn't answer: let every matching master see the request. */
+  app.post('/requests/:id/open-to-all', async (request): Promise<RequestDto> => {
+    const user = await requireUser(ctx, request);
+    const { id } = idParams.parse(request.params);
+    const { count } = await prisma.request.updateMany({
+      where: { id, customerId: user.id, status: 'OPEN', preferredMasterId: { not: null } },
+      data: { preferredMasterId: null },
+    });
+    if (count === 0) {
+      const exists = await prisma.request.findFirst({ where: { id, customerId: user.id } });
+      if (!exists) throw notFound();
+    } else {
+      notifyInBackground(ctx, notifyMastersAboutRequest(ctx, id));
+    }
+    const row = await prisma.request.findUniqueOrThrow({ where: { id }, include: requestInclude });
+    return toRequestDto(row, storage, publicStorageEndpoint(ctx.env, request), {
+      revealAddress: true,
+    });
   });
 
   /** "My requests", newest first. */

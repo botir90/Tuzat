@@ -37,3 +37,15 @@ export function useCancelRequest(id: string) {
     },
   });
 }
+
+/** The chosen master didn't answer: show the request to every matching master. */
+export function useOpenToAll(id: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: () => api<RequestDto>(`/requests/${id}/open-to-all`, { method: 'POST' }),
+    onSuccess: (updated) => {
+      queryClient.setQueryData(['requests', id], updated);
+      void queryClient.invalidateQueries({ queryKey: ['requests', 'mine'] });
+    },
+  });
+}

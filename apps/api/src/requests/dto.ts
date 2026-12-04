@@ -8,6 +8,7 @@ export type RequestWithRelations = Request & {
   district: District & { region: Region };
   _count?: { offers?: number };
   job?: { id: string } | null;
+  preferredMaster?: { id: string; name: string | null } | null;
 };
 
 /** Prisma "include" that loads everything toRequestDto needs. */
@@ -15,6 +16,7 @@ export const requestInclude = {
   category: true,
   district: { include: { region: true } },
   job: { select: { id: true } },
+  preferredMaster: { select: { id: true, name: true } },
 } as const;
 
 export async function toRequestDto(
@@ -49,6 +51,7 @@ export async function toRequestDto(
     desiredTime: request.desiredTime,
     scheduledAt: request.scheduledAt?.toISOString() ?? null,
     isEmergency: request.isEmergency,
+    preferredMaster: request.preferredMaster ?? null,
     createdAt: request.createdAt.toISOString(),
     expiresAt: request.expiresAt.toISOString(),
     offerCount: options.offerCount ?? request._count?.offers ?? 0,

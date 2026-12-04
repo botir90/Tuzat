@@ -4,11 +4,9 @@ _Updated after every step. After a restarted conversation: read `CLAUDE.md`, `de
 
 ## Current milestone
 
-**M7 Release prep: empty/loading/error states, offline handling, admin pages (promo codes, disputes, balances), performance on a low-end phone, security review, EAS build, Play Store checklist.**
+**M8 feature 2: "Masters nearby now".** (Order changed by Botir on 2026-12-04: M8 now, because the remaining M7 items need money — server, Eskiz, Google Play, lawyer. The M7 security review costs nothing and must be done before the pilot.)
 
-M6.9 done (2026-11-30): part A (bonuses, referrals, promo codes) + part B (24/7 emergency first in the
-feed with a loud push, badges TOP/verified/on time from reviews, before/after photos on Home,
-"My home": appliances with service reminders, active guarantee, favorite masters, saved addresses).
+M8 feature 1 done (2026-12-04): "Call this master again" (finished job, master profile, home "Your masters"); the request goes only to that master until the customer opens it to all.
 
 ## Status by milestone
 
@@ -25,7 +23,7 @@ feed with a loud push, badges TOP/verified/on time from reviews, before/after ph
 | M6.7 Payments          | ⬜ not started                     | Backend can be built now (fake provider); screens need design                                                            |
 | M6.9 Growth            | ⬜ not started                     | —                                                                                                                        |
 | M7 Release prep        | ⬜ not started                     | —                                                                                                                        |
-| M8 Retention and reach | ⬜ after M7                        | 5 features in order, one per session (CLAUDE.md section 8)                                                               |
+| M8 Retention and reach | 🟡 1/5 done                        | 2 nearby now, 3 QR card, 4 order for another person, 5 Telegram bot                                                      |
 
 ## Next
 
@@ -34,6 +32,8 @@ feed with a loud push, badges TOP/verified/on time from reviews, before/after ph
 3. When the design arrives: rebuild screens M1 → M6 to match it, then continue M6.5.
 
 ## Decisions
+
+- 2026-12-04: "Call this master again" = a request with preferredMasterId: only that master sees it (even outside his districts) and gets a push; he accepts by sending an offer as usual. The customer can open it to all masters at any time. "Your masters" = masters from the customer's finished jobs.
 
 - 2026-12-04: Animated splash (SplashAnimation, Botir's design): native splash (#111111) until fonts and saved data load, then the animation on top; "full" only on the first launch (AsyncStorage splashSeen, set when it ends or is skipped), "short" afterwards and always with Reduce Motion; tap skips. Slogan comes from i18n (welcome.tagline). Test builds: Settings → "Show the intro animation again".
 - 2026-12-04: M8 (5 retention features from Botir) is planned AFTER the M7 pilot MVP; not started.

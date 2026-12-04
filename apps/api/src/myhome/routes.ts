@@ -9,6 +9,7 @@ import {
   type ApplianceDto,
   type BeforeAfterDto,
   type FavoriteMasterDto,
+  type MyMasterDto,
   type SavedAddressDto,
 } from '@usta/shared';
 import { requireUser } from '../auth/authenticate';
@@ -24,6 +25,8 @@ const idParams = z.object({ id: z.string().min(1) });
 const MAX_APPLIANCES = 20;
 const MAX_ADDRESSES = 10;
 const BEFORE_AFTER_LIMIT = 6;
+/** "Your masters" on the home screen. */
+const MY_MASTERS_LIMIT = 10;
 
 function toApplianceDto(a: Appliance & { category: Category }, now: Date): ApplianceDto {
   const next = nextServiceDate(a.lastServiceAt, a.serviceEveryMonths);
@@ -242,6 +245,50 @@ export function registerMyHomeRoutes(app: FastifyInstance, ctx: AppContext): voi
       where: { userId_masterId: { userId: user.id, masterId: id } },
     });
     return { favorite: Boolean(row) };
+  });
+
+  // ---------- "Your masters" (home screen) ----------
+
+  /** Masters this customer finished jobs with, latest first (one row per master). */
+  app.get('/me/my-masters', async (request): Promise<MyMasterDto[]> => {
+    const user = await requireUser(ctx, request);
+    const jobs = await prisma.job.findMany({
+      where: { customerId: user.id, status: 'DONE' },
+      orderBy: { doneAt: 'desc' },
+      take: 100,
+      include: {
+        master: { include: { masterProfile: true } },
+        request: { include: { category: true } },
+      },
+    });
+    const byMaster = new Map<string, { job: (typeof jobs)[number]; count: number }>();
+    for (const job of jobs) {
+      const seen = byMaster.get(job.masterId);
+      if (seen) seen.count += 1;
+      else byMaster.set(job.masterId, { job, count: 1 });
+    }
+    const ep = endpoint(request);
+    return Promise.all(
+      [...byMaster.values()].slice(0, MY_MASTERS_LIMIT).map(async ({ job, count }) => {
+        const category = toCategoryDto(job.request.category);
+        const profile = job.master.masterProfile;
+        return {
+          ...(await toMasterCard(job.master, storage, ep)),
+          lastCategory: {
+            id: category.id,
+            name: category.name,
+            icon: category.icon,
+            color: category.color,
+          },
+          lastJobAt: (job.doneAt ?? job.acceptedAt).toISOString(),
+          jobsTogether: count,
+          canCall:
+            !job.master.isBlocked &&
+            !job.master.deletedAt &&
+            profile?.verificationStatus === 'VERIFIED',
+        };
+      }),
+    );
   });
 
   // ---------- Active guarantees ----------

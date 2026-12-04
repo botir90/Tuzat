@@ -12,13 +12,14 @@ import { useAuth } from '@/auth/store';
 import { AppText } from '@/components/AppText';
 import { Avatar } from '@/components/Avatar';
 import { MasterBadges } from '@/components/MasterBadges';
-import { PrimaryButton } from '@/components/buttons';
+import { PrimaryButton, SecondaryButton } from '@/components/buttons';
 import { Card } from '@/components/Card';
 import { Notice } from '@/components/Notice';
 import { QueryState } from '@/components/QueryState';
 import { ReviewCard } from '@/components/ReviewCard';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { useLocalized } from '@/i18n/useLocalized';
+import { callMasterAgain } from '@/requests/callAgain';
 import { colors, radius, spacing } from '@/theme';
 
 /**
@@ -40,6 +41,7 @@ export default function MasterPageScreen() {
   const offer = offers.data?.find((o) => o.id === offerId);
   const data = page.data;
   const signedIn = useAuth((st) => st.status === 'signedIn');
+  const isCustomer = useAuth((st) => st.mode === 'CUSTOMER');
   const isFavorite = useIsFavorite(id).data?.favorite ?? false;
   const toggleFavorite = useToggleFavorite(id);
 
@@ -113,6 +115,14 @@ export default function MasterPageScreen() {
           ) : null}
           <MasterBadges badges={master.badges} center />
         </View>
+
+        {/* Customers can send a request straight to this master (not while choosing an offer). */}
+        {isCustomer && !offerId && data.categories[0] ? (
+          <SecondaryButton
+            label={t('callAgain.fromProfile')}
+            onPress={() => callMasterAgain(master, data.categories[0]!.id)}
+          />
+        ) : null}
 
         {/* Stats */}
         <View style={styles.stats}>
