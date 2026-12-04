@@ -22,7 +22,7 @@ M8 feature 1 done (2026-12-04): "Call this master again" (finished job, master p
 | M6.5 Chat and calls    | 🟡 code done, needs dev build test | Full-screen ringing when the app is closed (CallKit / ConnectionService) is a follow-up; now a loud "calls" notification |
 | M6.7 Payments          | ⬜ not started                     | Backend can be built now (fake provider); screens need design                                                            |
 | M6.9 Growth            | ⬜ not started                     | —                                                                                                                        |
-| M7 Release prep        | ⬜ not started                     | —                                                                                                                        |
+| M7 Release prep        | 🟡 steps 1–4 done                  | Security review (free, before pilot); server deploy, Eskiz, Play Store wait for money                                    |
 | M8 Retention and reach | 🟡 1/5 done                        | 2 nearby now, 3 QR card, 4 order for another person, 5 Telegram bot                                                      |
 
 ## Next
