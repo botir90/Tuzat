@@ -12,19 +12,20 @@ feed with a loud push, badges TOP/verified/on time from reviews, before/after ph
 
 ## Status by milestone
 
-| Milestone           | Status                             | What is missing                                                                                                          |
-| ------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| M0 Setup            | ✅ done                            | —                                                                                                                        |
-| M1 Auth and roles   | 🟡 logic done                      | Language picker rebuilt from `design/screens/Main.html` + `theme.ts` + Inter font (needs design files)                   |
-| M2 Catalog          | 🟡 logic done                      | Customer Home rebuilt from `design/screens/Home.html` (needs design files)                                               |
-| M3 Requests         | ✅ done (incl. Yandex map pin)     | Restyle to the design when it arrives                                                                                    |
-| M4 Master side      | ✅ done                            | Restyle to the design                                                                                                    |
-| M5 Jobs             | 🟡 mostly done                     | Master profile: "prices" block; restyle                                                                                  |
-| M6 Trust + admin    | 🟡 mostly done                     | Review **tags**; **master earnings** screen                                                                              |
-| M6.5 Chat and calls | 🟡 code done, needs dev build test | Full-screen ringing when the app is closed (CallKit / ConnectionService) is a follow-up; now a loud "calls" notification |
-| M6.7 Payments       | ⬜ not started                     | Backend can be built now (fake provider); screens need design                                                            |
-| M6.9 Growth         | ⬜ not started                     | —                                                                                                                        |
-| M7 Release prep     | ⬜ not started                     | —                                                                                                                        |
+| Milestone              | Status                             | What is missing                                                                                                          |
+| ---------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| M0 Setup               | ✅ done                            | —                                                                                                                        |
+| M1 Auth and roles      | 🟡 logic done                      | Language picker rebuilt from `design/screens/Main.html` + `theme.ts` + Inter font (needs design files)                   |
+| M2 Catalog             | 🟡 logic done                      | Customer Home rebuilt from `design/screens/Home.html` (needs design files)                                               |
+| M3 Requests            | ✅ done (incl. Yandex map pin)     | Restyle to the design when it arrives                                                                                    |
+| M4 Master side         | ✅ done                            | Restyle to the design                                                                                                    |
+| M5 Jobs                | 🟡 mostly done                     | Master profile: "prices" block; restyle                                                                                  |
+| M6 Trust + admin       | 🟡 mostly done                     | Review **tags**; **master earnings** screen                                                                              |
+| M6.5 Chat and calls    | 🟡 code done, needs dev build test | Full-screen ringing when the app is closed (CallKit / ConnectionService) is a follow-up; now a loud "calls" notification |
+| M6.7 Payments          | ⬜ not started                     | Backend can be built now (fake provider); screens need design                                                            |
+| M6.9 Growth            | ⬜ not started                     | —                                                                                                                        |
+| M7 Release prep        | ⬜ not started                     | —                                                                                                                        |
+| M8 Retention and reach | ⬜ after M7                        | 5 features in order, one per session (CLAUDE.md section 8)                                                               |
 
 ## Next
 
@@ -33,6 +34,9 @@ feed with a loud push, badges TOP/verified/on time from reviews, before/after ph
 3. When the design arrives: rebuild screens M1 → M6 to match it, then continue M6.5.
 
 ## Decisions
+
+- 2026-12-04: Animated splash (SplashAnimation, Botir's design): native splash (#111111) until fonts and saved data load, then the animation on top; "full" only on the first launch (AsyncStorage splashSeen, set when it ends or is skipped), "short" afterwards and always with Reduce Motion; tap skips. Slogan comes from i18n (welcome.tagline). Test builds: Settings → "Show the intro animation again".
+- 2026-12-04: M8 (5 retention features from Botir) is planned AFTER the M7 pilot MVP; not started.
 
 - 2026-12-04: SMS: EskizSmsSender (SMS_PROVIDER=eskiz + ESKIZ_EMAIL/PASSWORD/FROM). The only SMS text is otpSmsText() in apps/api/src/sms/sms.ts: "Tuzat: tasdiqlash kodi 123456. Uni hech kimga aytmang." It must be approved in the Eskiz cabinet. If sending fails the user sees SMS_FAILED and can retry at once (the unsent code is deleted).
 

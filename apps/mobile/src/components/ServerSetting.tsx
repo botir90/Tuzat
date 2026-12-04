@@ -9,6 +9,7 @@ import {
   normalizeServerUrl,
   saveServerUrl,
 } from '@/config';
+import { resetSplashSeen } from '@/splash/variant';
 import { spacing } from '@/theme';
 import { AppText } from './AppText';
 import { SecondaryButton } from './buttons';
@@ -24,6 +25,7 @@ export function ServerSetting() {
   const { t } = useTranslation();
   const [value, setValue] = useState(getApiUrl());
   const [state, setState] = useState<'idle' | 'checking' | 'ok' | 'bad' | 'invalid'>('idle');
+  const [introReset, setIntroReset] = useState(false);
 
   if (!SERVER_SETTING_ENABLED) return null;
 
@@ -73,6 +75,13 @@ export function ServerSetting() {
           loading={state === 'checking'}
           onPress={() => void check()}
         />
+        {/* The first-launch splash animation plays once; this brings it back for testing. */}
+        <SecondaryButton
+          tone="warm"
+          label={t('server.replayIntro')}
+          onPress={() => void resetSplashSeen().then(() => setIntroReset(true))}
+        />
+        {introReset ? <Notice tone="safe" text={t('server.replayIntroDone')} /> : null}
       </View>
     </Card>
   );

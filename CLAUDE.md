@@ -395,6 +395,14 @@ The list from `design/screens/Categories.html`: 36 trades in 4 groups, plus **"O
 - Pilot in Khorezm: bug fixes from real tests with 10–20 masters and first customers in Urgench
 - A simple playbook for launching the next region (onboard masters first, then open the region for customers)
 
+**M8: Retention and reach (after the M7 pilot MVP is finished)**
+Build in this order, ONE feature per session; each fully working, tested and committed before the next. If time runs out, stop at a finished feature, never leave one half done. Every feature: follows design/, texts in uz-Latn / uz-Cyrl / ru, loading/empty/error states, tests, typecheck + lint pass, PROGRESS.md updated, committed and pushed, explained to Botir in Uzbek with how to test it on the phone.
+1. **Call this master again:** on a finished job and on the master's profile, a button that creates a new request assigned to the same master (the master still has to accept). "Your masters" (masters the customer used before) on the home screen.
+2. **Masters nearby now:** home shows "Hozir {district}da N ta usta ishda"; N = verified masters with isAvailable=true in the customer's district, counted on the backend and cached a few minutes. Never fake numbers: hide the block when N < 3.
+3. **Master QR card:** each verified master gets a profile link and a QR code; a printable card screen in the master app (Tuzat logo, name, trade, rating, QR), save as image and share. Scanning opens the public profile (the app if installed, otherwise a simple web page with an "install the app" button).
+4. **Order for my parents / another address:** "For another person" in the create-request flow with recipient name, phone and an address in any region. The master sees the recipient's contact only after being chosen. The customer gets status updates and the master's before/after photos.
+5. **Telegram notifications for masters:** a Telegram bot (token only in .env). A master links it from the app (deep link with a one-time code). A new matching request → a short Uzbek message: category, district, distance, desired time, and a button that opens the request in the app. Masters can turn it off.
+
 **Later (do NOT build now)**
 - AI diagnosis from photo/voice
 - iOS release

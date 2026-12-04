@@ -778,7 +778,9 @@
     "save": "Tekshirish va saqlash",
     "ok": "Server topildi, manzil saqlandi.",
     "bad": "Bu manzilda server javob bermadi. Noutbukda server yoqilganini va telefon shu hotspot'ga ulanganini tekshiring.",
-    "invalid": "Manzil noto'g'ri. Masalan: 10.21.103.216"
+    "invalid": "Manzil noto'g'ri. Masalan: 10.21.103.216",
+    "replayIntro": "Kirish animatsiyasini qayta ko'rsatish",
+    "replayIntroDone": "Tayyor. Ilovani to'liq yopib, qayta oching."
   },
   "net": {
     "offline": "Internet yo'q. Ulanish tiklangach hammasi o'zi yangilanadi.",
