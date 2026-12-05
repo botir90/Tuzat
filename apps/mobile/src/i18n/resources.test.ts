@@ -39,3 +39,14 @@ describe('translation files', () => {
     }
   });
 });
+
+describe('"masters nearby now" text', () => {
+  it.each([
+    ['uz-Latn', uzLatn],
+    ['uz-Cyrl', uzCyrl],
+    ['ru', ru],
+  ])('%s shows both the district and the real number', (_name, file) => {
+    expect(file.nearby.text).toContain('{{district}}');
+    expect(file.nearby.text).toContain('{{count}}');
+  });
+});

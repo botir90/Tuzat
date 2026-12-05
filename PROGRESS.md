@@ -4,9 +4,11 @@ _Updated after every step. After a restarted conversation: read `CLAUDE.md`, `de
 
 ## Current milestone
 
-**M8 feature 2: "Masters nearby now".** (Order changed by Botir on 2026-12-04: M8 now, because the remaining M7 items need money — server, Eskiz, Google Play, lawyer. The M7 security review costs nothing and must be done before the pilot.)
+**M8 feature 3: Master QR card.** (Order changed by Botir on 2026-12-04: M8 now, because the remaining M7 items need money — server, Eskiz, Google Play, lawyer. The M7 security review costs nothing and must be done before the pilot.)
 
 M8 feature 1 done (2026-12-04): "Call this master again" (finished job, master profile, home "Your masters"); the request goes only to that master until the customer opens it to all.
+
+M8 feature 2 done (2026-12-05): home "Hozir {district}da N ta usta ishda" — GET /masters/nearby counts verified + available + not blocked masters of the district, cached 3 min per district; count is null below 3 and the block is hidden (also hidden while loading or on error).
 
 ## Status by milestone
 
@@ -23,7 +25,7 @@ M8 feature 1 done (2026-12-04): "Call this master again" (finished job, master p
 | M6.7 Payments          | ⬜ not started                     | Backend can be built now (fake provider); screens need design                                                            |
 | M6.9 Growth            | ⬜ not started                     | —                                                                                                                        |
 | M7 Release prep        | 🟡 steps 1–4 done                  | Security review (free, before pilot); server deploy, Eskiz, Play Store wait for money                                    |
-| M8 Retention and reach | 🟡 1/5 done                        | 2 nearby now, 3 QR card, 4 order for another person, 5 Telegram bot                                                      |
+| M8 Retention and reach | 🟡 2/5 done                        | 3 QR card, 4 order for another person, 5 Telegram bot                                                                    |
 
 ## Next
 

@@ -22,6 +22,7 @@ import { Card } from '@/components/Card';
 import { CategoryTile } from '@/components/CategoryTile';
 import { MasterMiniCard } from '@/components/MasterMiniCard';
 import { MyMasterCard } from '@/components/MyMasterCard';
+import { NearbyMasters } from '@/components/NearbyMasters';
 import { QueryState } from '@/components/QueryState';
 import { SectionHeader } from '@/components/SectionHeader';
 import { TabBar } from '@/components/TabBar';
@@ -85,6 +86,9 @@ export default function CustomerHome() {
             <ChevronDown size={20} color={colors.text} strokeWidth={2.2} />
           </View>
         </Pressable>
+
+        {/* "Hozir {district}da N ta usta ishda" (hidden below 3 masters) */}
+        <NearbyMasters districtId={districtId} />
 
         {/* Search: opens "All services" with the search field */}
         <Pressable

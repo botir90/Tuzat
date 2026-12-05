@@ -127,6 +127,16 @@ export const availabilityDtoSchema = z.object({
 });
 export type AvailabilityDto = z.infer<typeof availabilityDtoSchema>;
 
+/** Below this the home screen hides "N masters working now" (never show tiny or fake numbers). */
+export const NEARBY_MIN_MASTERS = 3;
+
+/** Home screen "Hozir {district}da N ta usta ishda". count is null when below NEARBY_MIN_MASTERS. */
+export const nearbyMastersDtoSchema = z.object({
+  district: z.object({ id: z.string(), name: localizedTextSchema }),
+  count: z.number().int().nullable(),
+});
+export type NearbyMastersDto = z.infer<typeof nearbyMastersDtoSchema>;
+
 export const waitlistBodySchema = z.object({
   phone: phoneSchema,
   regionId: z.string().min(1),

@@ -1,11 +1,13 @@
 import type { FastifyInstance } from 'fastify';
 import { z } from 'zod';
 import {
+  NEARBY_MIN_MASTERS,
   waitlistBodySchema,
   type AvailabilityDto,
   type CategoryDto,
   type CategoryGroupDto,
   type DistrictDto,
+  type NearbyMastersDto,
   type PopularService,
   type PriceItemDto,
   type RegionDto,
@@ -32,12 +34,18 @@ const availabilityQuery = z.object({
   categoryId: z.string().min(1).optional(),
 });
 
+const nearbyQuery = z.object({ districtId: z.string().min(1) });
+
+/** "Masters working now" is cached per district for this long (it is a busy home-screen call). */
+export const NEARBY_CACHE_MS = 3 * 60_000;
+
 /** Same request from the same phone within this time is ignored (no duplicates). */
 const WAITLIST_DEDUPE_MS = 30 * 86_400_000;
 
 /** Public catalog: no login needed (customers browse without an account). */
 export function registerCatalogRoutes(app: FastifyInstance, ctx: AppContext): void {
   const { prisma } = ctx;
+  const nearbyCache = new Map<string, { value: NearbyMastersDto; expiresAt: number }>();
 
   app.get('/regions', async (): Promise<RegionDto[]> => {
     const regions = await prisma.region.findMany({ orderBy: { sortOrder: 'asc' } });
@@ -177,6 +185,40 @@ export function registerCatalogRoutes(app: FastifyInstance, ctx: AppContext): vo
           categoryName: names(p.categories[0]!),
         })),
     );
+  });
+
+  /**
+   * Home screen "Hozir {district}da N ta usta ishda": verified, available, not blocked
+   * masters who serve this district. Real numbers only: below NEARBY_MIN_MASTERS the count
+   * is null and the app hides the block. Cached for a few minutes per district.
+   */
+  app.get('/masters/nearby', async (request): Promise<NearbyMastersDto> => {
+    const { districtId } = nearbyQuery.parse(request.query);
+    const now = ctx.now().getTime();
+    const cached = nearbyCache.get(districtId);
+    if (cached && cached.expiresAt > now) return cached.value;
+
+    const district = await prisma.district.findUnique({
+      where: { id: districtId },
+      include: { region: true },
+    });
+    if (!district) throw notFound();
+    const count = district.region.isActive
+      ? await prisma.masterProfile.count({
+          where: {
+            verificationStatus: 'VERIFIED',
+            isAvailable: true,
+            user: { isBlocked: false, deletedAt: null },
+            districts: { some: { id: districtId } },
+          },
+        })
+      : 0;
+    const value: NearbyMastersDto = {
+      district: { id: district.id, name: names(district) },
+      count: count >= NEARBY_MIN_MASTERS ? count : null,
+    };
+    nearbyCache.set(districtId, { value, expiresAt: now + NEARBY_CACHE_MS });
+    return value;
   });
 
   /** "No masters here yet, leave your number and we'll notify you." */
