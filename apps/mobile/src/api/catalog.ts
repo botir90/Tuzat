@@ -6,6 +6,7 @@ import type {
   PopularService,
   TopMaster,
   DistrictDto,
+  NearbyMastersDto,
   PriceItemDto,
   RegionDto,
 } from '@usta/shared';
@@ -83,5 +84,18 @@ export function useTopMasters(regionId: string | null) {
     queryKey: ['top-masters', regionId],
     queryFn: () => api<TopMaster[]>(`/masters/top${query}`, { auth: false }),
     staleTime: 5 * 60_000,
+  });
+}
+
+/** Home "Hozir {district}da N ta usta ishda". The server caches it; we refresh every few minutes. */
+export function useNearbyMasters(districtId: string | null) {
+  return useQuery({
+    queryKey: ['nearby-masters', districtId],
+    queryFn: () =>
+      api<NearbyMastersDto>(`/masters/nearby?districtId=${encodeURIComponent(districtId!)}`, {
+        auth: false,
+      }),
+    enabled: !!districtId,
+    staleTime: 3 * 60_000,
   });
 }

@@ -815,5 +815,8 @@
     "sentTo": "So'rov faqat {{name}}ga yuborildi",
     "openHint": "Usta javob bermayaptimi? So'rovni yaqin atrofdagi barcha mos ustalarga oching.",
     "openToAll": "Barcha ustalarga yuborish"
+  },
+  "nearby": {
+    "text": "Hozir {{district}}da {{count}} ta usta ishda"
   }
 }

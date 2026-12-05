@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { REGIONS } from '../../prisma/seed-data/regions';
 import { seedCatalog } from '../../prisma/seed';
 import { createMaster } from '../../test/fixtures';
+import { NEARBY_CACHE_MS } from './routes';
 import { useTestApp } from '../../test/helpers';
 
 describe('catalog', () => {
@@ -117,6 +118,70 @@ describe('catalog', () => {
 
     expect(yes.json()).toEqual({ available: true });
     expect(no.json()).toEqual({ available: false });
+  });
+
+  describe('GET /masters/nearby', () => {
+    const nearby = async (districtId: string) =>
+      (
+        await t.app.inject({ method: 'GET', url: `/masters/nearby?districtId=${districtId}` })
+      ).json();
+    const addMasters = async (n: number, districtId: string, categoryId: string, from = 0) => {
+      const list = [];
+      for (let i = from; i < from + n; i++) {
+        list.push(
+          await createMaster(t, `+99890555${1000 + i}`, {
+            categoryIds: [categoryId],
+            districtIds: [districtId],
+          }),
+        );
+      }
+      return list;
+    };
+
+    it('hides the number below 3 masters (no tiny or fake numbers)', async () => {
+      const { urganch, plumber } = await fixture();
+      await addMasters(2, urganch.id, plumber.id);
+      const res = await nearby(urganch.id);
+      expect(res.count).toBeNull();
+      expect(res.district.id).toBe(urganch.id);
+      expect(res.district.name['uz-Latn']).toBe(urganch.nameUzLatn);
+    });
+
+    it('counts only verified, available, not blocked masters of this district', async () => {
+      const { urganch, buxoroCity, plumber } = await fixture();
+      const masters = await addMasters(5, urganch.id, plumber.id);
+      // Not counted: unverified, switched off, blocked, other district.
+      await createMaster(t, '+998905559001', {
+        categoryIds: [plumber.id],
+        districtIds: [urganch.id],
+        verified: false,
+      });
+      await t.ctx.prisma.masterProfile.update({
+        where: { userId: masters[0]!.userId },
+        data: { isAvailable: false },
+      });
+      await t.ctx.prisma.user.update({
+        where: { id: masters[1]!.userId },
+        data: { isBlocked: true },
+      });
+      await addMasters(1, buxoroCity.id, plumber.id, 50);
+      expect((await nearby(urganch.id)).count).toBe(3);
+    });
+
+    it('is cached for a few minutes', async () => {
+      const { urganch, plumber } = await fixture();
+      await addMasters(3, urganch.id, plumber.id);
+      expect((await nearby(urganch.id)).count).toBe(3);
+      await addMasters(1, urganch.id, plumber.id, 10);
+      expect((await nearby(urganch.id)).count).toBe(3);
+      t.clock.advance(NEARBY_CACHE_MS + 1);
+      expect((await nearby(urganch.id)).count).toBe(4);
+    });
+
+    it('404 for an unknown district', async () => {
+      const res = await t.app.inject({ method: 'GET', url: '/masters/nearby?districtId=nope' });
+      expect(res.statusCode).toBe(404);
+    });
   });
 
   it('GET /availability requires a districtId', async () => {
