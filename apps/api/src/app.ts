@@ -18,6 +18,7 @@ import { registerLegalRoutes } from './legal/routes';
 import { registerMyHomeRoutes } from './myhome/routes';
 import { registerPaymentRoutes } from './payments/routes';
 import { registerQrCardRoutes } from './qrcard/routes';
+import { registerTelegramRoutes } from './telegram/routes';
 import { registerTrustRoutes } from './trust/routes';
 import { registerUserRoutes } from './users/routes';
 
@@ -64,6 +65,7 @@ export function buildApp(ctx: AppContext, options: BuildAppOptions = {}): Fastif
   registerGrowthRoutes(app, ctx);
   registerMyHomeRoutes(app, ctx);
   registerQrCardRoutes(app, ctx);
+  registerTelegramRoutes(app, ctx);
   registerLegalRoutes(app);
 
   // Admin panel API (separate login, see src/admin/auth.ts)

@@ -7,6 +7,7 @@ import { parseEnv } from '../src/env';
 import type { SmsSender } from '../src/sms/sms';
 import type { FileStorage } from '../src/storage/storage';
 import type { PushMessage, PushSender } from '../src/push/push';
+import type { TelegramBot, TelegramButton, TelegramSendResult } from '../src/telegram/bot';
 import { testDatabaseUrl } from './test-env';
 
 /** Remembers SMS messages instead of sending them, so tests can read the code. */
@@ -25,6 +26,16 @@ export class FakePush implements PushSender {
   sent: PushMessage[] = [];
   async send(messages: PushMessage[]): Promise<void> {
     this.sent.push(...messages);
+  }
+}
+
+/** Remembers Telegram messages. Set `result` to simulate a blocked bot. */
+export class FakeTelegram implements TelegramBot {
+  sent: { chatId: string; html: string; button?: TelegramButton }[] = [];
+  result: TelegramSendResult = 'ok';
+  async send(chatId: string, html: string, button?: TelegramButton) {
+    this.sent.push({ chatId, html, button });
+    return this.result;
   }
 }
 
@@ -67,6 +78,7 @@ export interface TestApp {
   clock: FakeClock;
   storage: FakeStorage;
   push: FakePush;
+  telegram: FakeTelegram;
 }
 
 const prisma = createPrismaClient(testDatabaseUrl());
@@ -92,6 +104,7 @@ export function useTestApp(options: BuildAppOptions = {}): TestApp {
     const sms = new FakeSms();
     const storage = new FakeStorage();
     const push = new FakePush();
+    const telegram = new FakeTelegram();
     const clock = new FakeClock();
     const env = parseEnv({
       ...process.env,
@@ -109,6 +122,10 @@ export function useTestApp(options: BuildAppOptions = {}): TestApp {
       LIVEKIT_URL: 'wss://test.livekit.cloud',
       LIVEKIT_API_KEY: 'APItestkey',
       LIVEKIT_API_SECRET: 'test-livekit-secret-that-is-long-enough-12345',
+      // Messages go to FakeTelegram; nothing is sent to Telegram in tests.
+      TELEGRAM_BOT_TOKEN: '123456:test-telegram-token-abcdefgh',
+      TELEGRAM_BOT_USERNAME: 'tuzat_test_bot',
+      TELEGRAM_WEBHOOK_SECRET: 'test-webhook-secret-123456',
     });
     const ctx = createContext({
       prisma,
@@ -116,10 +133,19 @@ export function useTestApp(options: BuildAppOptions = {}): TestApp {
       sms,
       storage,
       push,
+      telegram,
       now: clock.now,
       generateOtpCode: () => TEST_OTP_CODE,
     });
-    Object.assign(holder, { app: buildApp(ctx, options), ctx, sms, clock, storage, push });
+    Object.assign(holder, {
+      app: buildApp(ctx, options),
+      ctx,
+      sms,
+      clock,
+      storage,
+      push,
+      telegram,
+    });
   });
 
   // Background work (push notifications) must finish before the next test wipes the tables.

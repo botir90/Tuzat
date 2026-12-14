@@ -44,6 +44,8 @@ export async function deleteAccount(ctx: AppContext, userId: string): Promise<vo
     });
     await tx.refreshToken.deleteMany({ where: { userId } });
     await tx.pushToken.deleteMany({ where: { userId } });
+    await tx.telegramLink.deleteMany({ where: { userId } });
+    await tx.telegramLinkCode.deleteMany({ where: { userId } });
     await tx.savedAddress.deleteMany({ where: { userId } });
     await tx.appliance.deleteMany({ where: { userId } });
     await tx.favoriteMaster.deleteMany({ where: { OR: [{ userId }, { masterId: userId }] } });

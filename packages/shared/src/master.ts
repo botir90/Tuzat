@@ -103,3 +103,21 @@ export const masterEarningsDtoSchema = z.object({
   ),
 });
 export type MasterEarningsDto = z.infer<typeof masterEarningsDtoSchema>;
+
+// ---------- Telegram notifications (M8) ----------
+
+export const telegramSettingsSchema = z.object({
+  /** False when the server has no bot configured (the app hides the feature). */
+  available: z.boolean(),
+  linked: z.boolean(),
+  /** New requests are sent to Telegram (the master can switch it off). */
+  enabled: z.boolean(),
+});
+export type TelegramSettings = z.infer<typeof telegramSettingsSchema>;
+
+/** One-time deep link: t.me/<bot>?start=<code>, valid for TELEGRAM_LINK_TTL_MINUTES. */
+export const telegramLinkSchema = z.object({ url: z.string() });
+export type TelegramLinkDto = z.infer<typeof telegramLinkSchema>;
+export const TELEGRAM_LINK_TTL_MINUTES = 15;
+
+export const telegramToggleSchema = z.object({ enabled: z.boolean() });

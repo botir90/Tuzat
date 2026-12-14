@@ -50,6 +50,19 @@ const envSchema = z.object({
   LIVEKIT_API_KEY: z.string().min(1).optional(),
   LIVEKIT_API_SECRET: z.string().min(1).optional(),
 
+  /** Telegram bot for masters (from @BotFather). Without it the Telegram feature is hidden. */
+  TELEGRAM_BOT_TOKEN: z.string().min(20).optional(),
+  /** The bot's username without @, e.g. tuzat_usta_bot (for t.me links). */
+  TELEGRAM_BOT_USERNAME: z
+    .string()
+    .regex(/^[A-Za-z0-9_]{5,32}$/)
+    .optional(),
+  /** Set on a real server: Telegram calls POST /telegram/webhook with this secret. Without it the API polls Telegram itself. */
+  TELEGRAM_WEBHOOK_SECRET: z
+    .string()
+    .regex(/^[A-Za-z0-9_-]{16,256}$/)
+    .optional(),
+
   /** Online escrow (Click/Payme). Off until we have an MChJ and a marketplace contract. */
   ONLINE_PAYMENTS_ENABLED: z
     .enum(['true', 'false'])

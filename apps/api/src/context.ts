@@ -6,6 +6,7 @@ import type { Env } from './env';
 import type { SmsSender } from './sms/sms';
 import type { FileStorage } from './storage/storage';
 import type { PushSender } from './push/push';
+import { LogTelegramBot, type TelegramBot } from './telegram/bot';
 import { BackgroundTasks } from './lib/background';
 import { FakePaymentProvider, type PaymentProvider } from './payments/provider';
 
@@ -18,6 +19,8 @@ export interface AppContext {
   tokens: TokenService;
   storage: FileStorage;
   push: PushSender;
+  /** Telegram messages to masters (M8). */
+  telegram: TelegramBot;
   background: BackgroundTasks;
   payments: PaymentProvider;
 }
@@ -28,6 +31,8 @@ export interface ContextDeps {
   sms: SmsSender;
   storage: FileStorage;
   push: PushSender;
+  /** Default: print messages in the terminal (no bot token). */
+  telegram?: TelegramBot;
   /** Default: the fake provider (no real money). */
   payments?: PaymentProvider;
   now?: () => Date;
@@ -42,6 +47,7 @@ export function createContext(deps: ContextDeps): AppContext {
     now,
     storage: deps.storage,
     push: deps.push,
+    telegram: deps.telegram ?? new LogTelegramBot(),
     payments: deps.payments ?? new FakePaymentProvider(),
     background: new BackgroundTasks((error) => console.error('Background task failed', error)),
     otp: new OtpService({

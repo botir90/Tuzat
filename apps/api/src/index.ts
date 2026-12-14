@@ -10,6 +10,8 @@ import { ExpoPushSender, LogPushSender } from './push/push';
 import { EskizSmsSender } from './sms/eskiz';
 import { ConsoleSmsSender } from './sms/sms';
 import { S3Storage } from './storage/storage';
+import { HttpTelegramBot, LogTelegramBot } from './telegram/bot';
+import { handleTelegramUpdate } from './telegram/service';
 
 const env = loadEnv();
 const prisma = createPrismaClient(env.DATABASE_URL);
@@ -41,7 +43,21 @@ const sms =
       })
     : new ConsoleSmsSender();
 
-const ctx = createContext({ prisma, env, sms, storage, push });
+// Telegram bot for masters: only with a token from @BotFather (in .env, never in git).
+const telegramBot = env.TELEGRAM_BOT_TOKEN
+  ? new HttpTelegramBot(env.TELEGRAM_BOT_TOKEN, (message, error) =>
+      console.error(message, error ?? ''),
+    )
+  : null;
+
+const ctx = createContext({
+  prisma,
+  env,
+  sms,
+  storage,
+  push,
+  telegram: telegramBot ?? new LogTelegramBot(),
+});
 
 const app = buildApp(ctx, { logger: true });
 
@@ -57,8 +73,20 @@ const expiryTimer = setInterval(
   5 * 60 * 1000,
 );
 
+// Real server: Telegram calls our webhook. Development: we ask Telegram ourselves (polling).
+let stopTelegram: (() => void) | null = null;
+if (telegramBot && env.TELEGRAM_WEBHOOK_SECRET && env.PUBLIC_WEB_URL) {
+  await telegramBot.setWebhook(
+    `${env.PUBLIC_WEB_URL.replace(/\/$/, '')}/telegram/webhook`,
+    env.TELEGRAM_WEBHOOK_SECRET,
+  );
+} else if (telegramBot) {
+  stopTelegram = telegramBot.startPolling((update) => handleTelegramUpdate(ctx, update));
+}
+
 app.addHook('onClose', async () => {
   clearInterval(expiryTimer);
+  stopTelegram?.();
   // Let notifications that are being sent finish before the database closes.
   await ctx.background.drain();
   await prisma.$disconnect();

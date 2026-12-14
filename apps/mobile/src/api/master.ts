@@ -7,6 +7,8 @@ import type {
   MasterProfileDto,
   MasterQrCard,
   OfferDto,
+  TelegramLinkDto,
+  TelegramSettings,
 } from '@usta/shared';
 import { ApiRequestError, api } from './client';
 
@@ -101,5 +103,40 @@ export function useMasterQrCard() {
   return useQuery({
     queryKey: ['master', 'qr-card'],
     queryFn: () => api<MasterQrCard>('/master/qr-card'),
+  });
+}
+
+// ---------- Telegram notifications (M8) ----------
+
+const TELEGRAM_KEY = ['master', 'telegram'];
+
+export function useTelegramSettings() {
+  return useQuery({
+    queryKey: TELEGRAM_KEY,
+    queryFn: () => api<TelegramSettings>('/master/telegram'),
+  });
+}
+
+/** A fresh one-time t.me link (the app opens it right away). */
+export function useTelegramLink() {
+  return useMutation({
+    mutationFn: () => api<TelegramLinkDto>('/master/telegram/link', { method: 'POST' }),
+  });
+}
+
+export function useTelegramToggle() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (enabled: boolean) =>
+      api<TelegramSettings>('/master/telegram', { method: 'PATCH', body: { enabled } }),
+    onSuccess: (data) => queryClient.setQueryData(TELEGRAM_KEY, data),
+  });
+}
+
+export function useTelegramUnlink() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: () => api<TelegramSettings>('/master/telegram', { method: 'DELETE' }),
+    onSuccess: (data) => queryClient.setQueryData(TELEGRAM_KEY, data),
   });
 }
