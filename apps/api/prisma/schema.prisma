@@ -232,6 +232,9 @@ model Request {
   /// "Call this master again": only this master sees the request (until opened to all).
   preferredMasterId String?
   preferredMaster   User?         @relation("PreferredRequests", fields: [preferredMasterId], references: [id], onDelete: SetNull)
+  /// "For another person": who meets the master (shown to the master only after he is chosen).
+  recipientName     String?
+  recipientPhone    String?
   status            RequestStatus @default(OPEN)
   createdAt         DateTime      @default(now())
   /// OPEN requests become EXPIRED after 24 h without a chosen master.

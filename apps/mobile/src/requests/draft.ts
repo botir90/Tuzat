@@ -23,6 +23,10 @@ interface DraftState {
   apartment: string;
   floor: string;
   coords: { lat: number; lng: number } | null;
+  /** "For another person": their name and phone (kept with the address). */
+  forAnotherPerson: boolean;
+  recipientName: string;
+  recipientPhone: string;
   desiredTime: DesiredTime;
   scheduledAt: string | null;
   start: (categoryId: string) => void;
@@ -30,7 +34,10 @@ interface DraftState {
   reset: () => void;
 }
 
-/** Reset for every new request. The address part is kept (people order to the same home). */
+/**
+ * Reset for every new request. The address part and the recipient are kept
+ * (people order to the same home, or again for the same parents).
+ */
 const empty = {
   categoryId: null,
   description: '',
@@ -51,6 +58,9 @@ export const useDraft = create<DraftState>((set, get) => ({
   apartment: '',
   floor: '',
   coords: null,
+  forAnotherPerson: false,
+  recipientName: '',
+  recipientPhone: '',
   start(categoryId) {
     if (get().categoryId !== categoryId) set({ ...empty, categoryId });
   },

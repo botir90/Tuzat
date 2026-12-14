@@ -33,6 +33,11 @@ export async function deleteAccount(ctx: AppContext, userId: string): Promise<vo
       where: { customerId: userId, status: 'OPEN' },
       data: { status: 'CANCELLED' },
     });
+    // A relative's name and phone ("for another person") are not ours to keep.
+    await tx.request.updateMany({
+      where: { customerId: userId, recipientPhone: { not: null } },
+      data: { recipientName: null, recipientPhone: null },
+    });
     await tx.offer.updateMany({
       where: { masterId: userId, status: 'SENT' },
       data: { status: 'WITHDRAWN' },

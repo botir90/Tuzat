@@ -52,6 +52,12 @@ export async function toRequestDto(
     scheduledAt: request.scheduledAt?.toISOString() ?? null,
     isEmergency: request.isEmergency,
     preferredMaster: request.preferredMaster ?? null,
+    forAnotherPerson: request.recipientPhone !== null,
+    // Like the address: the recipient's contact only after the master is chosen.
+    recipient:
+      options.revealAddress && request.recipientName && request.recipientPhone
+        ? { name: request.recipientName, phone: request.recipientPhone }
+        : null,
     createdAt: request.createdAt.toISOString(),
     expiresAt: request.expiresAt.toISOString(),
     offerCount: options.offerCount ?? request._count?.offers ?? 0,

@@ -3,6 +3,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Image, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { formatUzPhone } from '@usta/shared';
 import { errorMessage } from '@/api/errors';
 import { useAcceptOffer, useOffers } from '@/api/jobs';
 import { useCancelRequest, useOpenToAll, useRequest } from '@/api/requests';
@@ -166,6 +167,14 @@ export default function RequestDetailScreen() {
                 />
               ))}
             </ScrollView>
+          ) : null}
+          {data.recipient ? (
+            <AppText variant="caption" color="textSecondary">
+              {t('forOther.forWhom', {
+                name: data.recipient.name,
+                phone: formatUzPhone(data.recipient.phone),
+              })}
+            </AppText>
           ) : null}
           <AppText variant="caption" color="textSecondary">
             {[data.address, data.landmark, localized(data.district.name)]
