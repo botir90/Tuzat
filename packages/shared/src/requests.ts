@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { REQUEST_STATUSES } from './enums';
 import { localizedTextSchema } from './catalog';
+import { phoneSchema } from './phone';
 
 // ---------- Business limits (CLAUDE.md section 7) ----------
 
@@ -98,6 +99,13 @@ export interface PresignUploadResponse {
 export const DESIRED_TIMES = ['NOW', 'TODAY', 'SCHEDULED'] as const;
 export type DesiredTime = (typeof DESIRED_TIMES)[number];
 
+/** "For another person" (parents, a relative): who opens the door and talks to the master. */
+export const recipientSchema = z.object({
+  name: z.string().trim().min(2).max(80),
+  phone: phoneSchema,
+});
+export type Recipient = z.output<typeof recipientSchema>;
+
 export const createRequestSchema = z
   .object({
     categoryId: z.string().min(1),
@@ -117,6 +125,8 @@ export const createRequestSchema = z
     isEmergency: z.boolean().default(false),
     /** "Call this master again": send the request only to this master. */
     masterId: z.string().min(1).optional(),
+    /** Order for another person; the address may be in any region. */
+    recipient: recipientSchema.optional(),
   })
   .refine((v) => !v.isEmergency || v.desiredTime === 'NOW', {
     message: 'EMERGENCY_IS_NOW',
@@ -156,6 +166,10 @@ export const requestDtoSchema = z.object({
   isEmergency: z.boolean(),
   /** Set when the request went only to one master ("call this master again"). */
   preferredMaster: z.object({ id: z.string(), name: z.string().nullable() }).nullable(),
+  /** The order is for another person (masters see this before they are chosen). */
+  forAnotherPerson: z.boolean(),
+  /** Their name and phone; hidden from masters until their offer is accepted (null then). */
+  recipient: z.object({ name: z.string(), phone: z.string() }).nullable(),
   createdAt: z.string(),
   expiresAt: z.string(),
   offerCount: z.number().int(),

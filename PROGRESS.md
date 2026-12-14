@@ -4,13 +4,15 @@ _Updated after every step. After a restarted conversation: read `CLAUDE.md`, `de
 
 ## Current milestone
 
-**M8 feature 4: Order for another person.** (Order changed by Botir on 2026-12-04: M8 now, because the remaining M7 items need money — server, Eskiz, Google Play, lawyer. The M7 security review costs nothing and must be done before the pilot.)
+**M8 feature 5: Telegram notifications for masters.** (Order changed by Botir on 2026-12-04: M8 now, because the remaining M7 items need money — server, Eskiz, Google Play, lawyer. The M7 security review costs nothing and must be done before the pilot.)
 
 M8 feature 1 done (2026-12-04): "Call this master again" (finished job, master profile, home "Your masters"); the request goes only to that master until the customer opens it to all.
 
 M8 feature 2 done (2026-12-05): home "Hozir {district}da N ta usta ishda" — GET /masters/nearby counts verified + available + not blocked masters of the district, cached 3 min per district; count is null below 3 and the block is hidden (also hidden while loading or on error).
 
 M8 feature 3 done (2026-12-14): master QR card — GET /master/qr-card (verified masters only) gives the public link {PUBLIC_WEB_URL or request host}/m/:id; the API serves /m/:id as a small 3-language web page ("open in the app" via intent:// on Android with Play Store fallback, "install the app"; no phone number). The master app has "Mening QR kartam" (Tuzat logo, name, trade, rating, QR) with save to gallery, share image and share link.
+
+M8 feature 4 done (2026-12-14): "For another person" in the request form (name + phone of who meets the master). Masters see a "for another person" tag in the feed; the name and phone appear only after their offer is accepted (job screen, normal phone call button). The customer keeps getting all statuses and photos. Deleting the account clears the recipient contact.
 
 ## Status by milestone
 
@@ -27,7 +29,7 @@ M8 feature 3 done (2026-12-14): master QR card — GET /master/qr-card (verified
 | M6.7 Payments          | ⬜ not started                     | Backend can be built now (fake provider); screens need design                                                            |
 | M6.9 Growth            | ⬜ not started                     | —                                                                                                                        |
 | M7 Release prep        | 🟡 steps 1–4 done                  | Security review (free, before pilot); server deploy, Eskiz, Play Store wait for money                                    |
-| M8 Retention and reach | 🟡 3/5 done                        | 4 order for another person, 5 Telegram bot                                                                               |
+| M8 Retention and reach | 🟡 4/5 done                        | 5 Telegram bot                                                                                                           |
 
 ## Next
 
@@ -36,6 +38,8 @@ M8 feature 3 done (2026-12-14): master QR card — GET /master/qr-card (verified
 3. When the design arrives: rebuild screens M1 → M6 to match it, then continue M6.5.
 
 ## Decisions
+
+- 2026-12-14: "For another person": the address district is chosen with the usual district picker (it also changes the home district, like saved addresses do). The recipient gets no SMS/push (not an app user; SMS costs money); the master calls them with a normal phone call after being chosen.
 
 - 2026-12-14: QR link host = PUBLIC_WEB_URL (set it when we have a domain); without it the API uses the host of the request, so in development the QR opens http://<laptop-ip>:3000/m/<id>.
 

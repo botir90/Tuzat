@@ -117,6 +117,8 @@ export function registerRequestRoutes(app: FastifyInstance, ctx: AppContext): vo
         scheduledAt,
         isEmergency: body.isEmergency,
         preferredMasterId: body.masterId ?? null,
+        recipientName: body.recipient?.name ?? null,
+        recipientPhone: body.recipient?.phone ?? null,
         createdAt: now,
         expiresAt: new Date(now.getTime() + REQUEST_TTL_HOURS * 3_600_000),
       },

@@ -1,5 +1,12 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { ChevronLeft, MapPin, MessageSquare, Phone, RotateCcw } from 'lucide-react-native';
+import {
+  ChevronLeft,
+  MapPin,
+  MessageSquare,
+  Phone,
+  RotateCcw,
+  UserRound,
+} from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Linking, Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
@@ -274,6 +281,32 @@ function JobView({
             </Pressable>
           ) : null}
         </Card>
+
+        {/* "For another person": who meets the master. Not an app user, so a normal call. */}
+        {job.request.recipient ? (
+          <Card style={styles.person}>
+            <UserRound size={24} color={colors.primary} strokeWidth={2} />
+            <View style={styles.flex}>
+              <AppText variant="caption" color="textSecondary">
+                {isMaster ? t('forOther.meetsYou') : t('forOther.meetsMaster')}
+              </AppText>
+              <AppText variant="bodyStrong">{job.request.recipient.name}</AppText>
+              <AppText variant="caption" color="textSecondary">
+                {formatUzPhone(job.request.recipient.phone)}
+              </AppText>
+            </View>
+            {isMaster && active ? (
+              <Pressable
+                onPress={() => void Linking.openURL(`tel:${job.request.recipient!.phone}`)}
+                accessibilityRole="button"
+                accessibilityLabel={t('forOther.call', { name: job.request.recipient.name })}
+                style={styles.call}
+              >
+                <Phone size={24} color={colors.onPrimary} strokeWidth={2} />
+              </Pressable>
+            ) : null}
+          </Card>
+        ) : null}
 
         <JobPaymentCard job={job} />
 

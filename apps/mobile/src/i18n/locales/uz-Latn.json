@@ -836,5 +836,21 @@
     "saveFailed": "Saqlab bo'lmadi. Qayta urinib ko'ring.",
     "printHint": "Kartani chop eting va asboblar qutisiga, mashinaga yoki e'lonlarga yopishtiring.",
     "notVerified": "Profilingiz tasdiqlangach QR karta paydo bo'ladi."
+  },
+  "forOther": {
+    "question": "Usta kim uchun kerak?",
+    "me": "O'zim uchun",
+    "other": "Boshqa odam uchun",
+    "name": "Ustani kim kutib oladi?",
+    "namePlaceholder": "Masalan: Onam, Karim aka",
+    "phone": "Uning telefon raqami",
+    "hint": "Ota-onangiz yoki yaqiningiz uchun istalgan viloyatga buyurtma bera olasiz. Usta bu raqamni faqat siz uni tanlaganingizdan keyin ko'radi. Holat va ish rasmlari sizga keladi.",
+    "nameRequired": "Ustani kim kutib olishini yozing",
+    "phoneInvalid": "Telefon raqamini to'liq yozing, masalan: 90 123 45 67",
+    "feedTag": "Boshqa odam uchun buyurtma",
+    "forWhom": "Kim uchun: {{name}}, {{phone}}",
+    "meetsYou": "Sizni kutib oladi",
+    "meetsMaster": "Ustani kutib oladi",
+    "call": "{{name}}ga qo'ng'iroq qilish"
   }
 }

@@ -1,4 +1,4 @@
-import { Camera, Clock, MapPin, Siren } from 'lucide-react-native';
+import { Camera, Clock, MapPin, Siren, UserRound } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { Image, StyleSheet, View } from 'react-native';
 import { formatSum, type FeedItemDto } from '@usta/shared';
@@ -43,6 +43,15 @@ export function FeedCard({ item, onOpen }: FeedCardProps) {
           {t(ago.key, { count: ago.count })}
         </AppText>
       </View>
+
+      {item.forAnotherPerson ? (
+        <View style={styles.forOther}>
+          <UserRound size={16} color={colors.primary} strokeWidth={2.2} />
+          <AppText variant="caption" color="primary" style={styles.bold}>
+            {t('forOther.feedTag')}
+          </AppText>
+        </View>
+      ) : null}
 
       {item.description ? (
         <AppText variant="bodyStrong" style={styles.text} numberOfLines={3}>
@@ -118,6 +127,7 @@ export function FeedCard({ item, onOpen }: FeedCardProps) {
 }
 
 const styles = StyleSheet.create({
+  forOther: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   top: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   tag: {
     backgroundColor: colors.primarySoft,

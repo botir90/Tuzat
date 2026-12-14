@@ -4,7 +4,12 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { MAX_DESCRIPTION_LENGTH, formatSum, type DesiredTime } from '@usta/shared';
+import {
+  MAX_DESCRIPTION_LENGTH,
+  formatSum,
+  normalizeUzPhone,
+  type DesiredTime,
+} from '@usta/shared';
 import { useCategories, usePrices } from '@/api/catalog';
 import { errorMessage } from '@/api/errors';
 import { useAddresses } from '@/api/myhome';
@@ -17,6 +22,7 @@ import { Chips } from '@/components/Chips';
 import { Notice } from '@/components/Notice';
 import { PhotoPicker } from '@/components/PhotoPicker';
 import { ScreenHeader } from '@/components/ScreenHeader';
+import { TextField } from '@/components/TextField';
 import { VoiceRecorder } from '@/components/VoiceRecorder';
 import { useLocalized } from '@/i18n/useLocalized';
 import { useLocation } from '@/location/store';
@@ -76,6 +82,10 @@ export default function NewRequestScreen() {
       return t('request.describeRequired');
     }
     if (draft.address.trim().length < 3) return t('request.addressRequired');
+    if (draft.forAnotherPerson) {
+      if (draft.recipientName.trim().length < 2) return t('forOther.nameRequired');
+      if (!normalizeUzPhone(draft.recipientPhone)) return t('forOther.phoneInvalid');
+    }
     if (!isEmergency && draft.desiredTime === 'SCHEDULED' && !draft.scheduledAt) {
       return t('request.timeRequired');
     }
@@ -122,6 +132,9 @@ export default function NewRequestScreen() {
         desiredTime: isEmergency ? 'NOW' : draft.desiredTime,
         isEmergency,
         masterId: masterId || undefined,
+        recipient: draft.forAnotherPerson
+          ? { name: draft.recipientName.trim(), phone: draft.recipientPhone }
+          : undefined,
         scheduledAt:
           !isEmergency && draft.desiredTime === 'SCHEDULED'
             ? (draft.scheduledAt ?? undefined)
@@ -194,6 +207,41 @@ export default function NewRequestScreen() {
               <VoiceRecorder voice={draft.voice} onChange={(voice) => draft.update({ voice })} />
             }
           />
+        </View>
+
+        {/* Who is it for: me, or my parents / another person (any region). */}
+        <View style={styles.section}>
+          <Chips
+            label={t('forOther.question')}
+            options={[
+              { value: 'me', label: t('forOther.me') },
+              { value: 'other', label: t('forOther.other') },
+            ]}
+            value={draft.forAnotherPerson ? 'other' : 'me'}
+            onChange={(value) => draft.update({ forAnotherPerson: value === 'other' })}
+          />
+          {draft.forAnotherPerson ? (
+            <>
+              <TextField
+                label={t('forOther.name')}
+                value={draft.recipientName}
+                onChangeText={(recipientName) => draft.update({ recipientName })}
+                placeholder={t('forOther.namePlaceholder')}
+                autoCapitalize="words"
+                maxLength={80}
+              />
+              <TextField
+                label={t('forOther.phone')}
+                prefix="+998"
+                value={draft.recipientPhone}
+                onChangeText={(recipientPhone) => draft.update({ recipientPhone })}
+                placeholder="90 123 45 67"
+                keyboardType="phone-pad"
+                maxLength={14}
+              />
+              <Notice tone="safe" text={t('forOther.hint')} />
+            </>
+          ) : null}
         </View>
 
         {/* 2. The address */}
