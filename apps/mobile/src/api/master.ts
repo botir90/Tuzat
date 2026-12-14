@@ -5,6 +5,7 @@ import type {
   MasterEarningsDto,
   MasterProfileBody,
   MasterProfileDto,
+  MasterQrCard,
   OfferDto,
 } from '@usta/shared';
 import { ApiRequestError, api } from './client';
@@ -92,5 +93,13 @@ export function useMasterEarnings() {
   return useQuery({
     queryKey: ['master', 'earnings'],
     queryFn: () => api<MasterEarningsDto>('/master/earnings'),
+  });
+}
+
+/** Printable QR card (verified masters only). */
+export function useMasterQrCard() {
+  return useQuery({
+    queryKey: ['master', 'qr-card'],
+    queryFn: () => api<MasterQrCard>('/master/qr-card'),
   });
 }
