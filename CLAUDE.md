@@ -4,7 +4,7 @@
 > Keep the name in **one place only** (a shared config constant + `app.json`), never hard-code it across screens, so renaming takes one change.
 > The final name must not copy or imitate any existing brand.
 > This file is the single source of truth for the project. Read it fully before doing any work.
-
+answer only on Uzbek language !
 ---
 
 ## 0. How to work with me (the developer)
