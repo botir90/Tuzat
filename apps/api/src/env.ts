@@ -38,6 +38,8 @@ const envSchema = z.object({
   S3_ENDPOINT: z.url(),
   /** Address phones use to reach storage. Optional in development (derived from the request). */
   S3_PUBLIC_ENDPOINT: z.url().optional(),
+  /** Public web address for links in QR codes (https://tuzat.uz). Optional in development (derived from the request). */
+  PUBLIC_WEB_URL: z.url().optional(),
   S3_REGION: z.string().default('us-east-1'),
   S3_BUCKET: z.string().min(1),
   S3_ACCESS_KEY: z.string().min(1),

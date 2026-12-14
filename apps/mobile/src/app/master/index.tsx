@@ -1,4 +1,4 @@
-import { Inbox } from 'lucide-react-native';
+import { ChevronRight, Inbox, QrCode as QrCodeIcon } from 'lucide-react-native';
 import { Redirect, router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Pressable, RefreshControl, ScrollView, StyleSheet, Switch, View } from 'react-native';
@@ -104,6 +104,23 @@ export default function MasterHome() {
             />
           </View>
         ) : null}
+        {data?.verificationStatus === 'VERIFIED' ? (
+          <Pressable
+            onPress={() => router.push('/master/qr-card')}
+            accessibilityRole="button"
+            accessibilityLabel={t('qrCard.title')}
+            style={({ pressed }) => [styles.qrEntry, pressed && styles.qrEntryPressed]}
+          >
+            <QrCodeIcon size={24} color={colors.primary} strokeWidth={2} />
+            <View style={styles.flex}>
+              <AppText variant="label">{t('qrCard.title')}</AppText>
+              <AppText variant="caption" color="textSecondary" numberOfLines={2}>
+                {t('qrCard.entryHint')}
+              </AppText>
+            </View>
+            <ChevronRight size={20} color={colors.textMuted} strokeWidth={2} />
+          </Pressable>
+        ) : null}
         {setAvailability.isError ? (
           <Notice tone="error" text={errorMessage(t, setAvailability.error)} />
         ) : null}
@@ -171,5 +188,18 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: spacing.md,
   },
+  qrEntry: {
+    backgroundColor: colors.surface,
+    borderRadius: radius.xl,
+    borderWidth: 1,
+    borderColor: colors.divider,
+    paddingVertical: spacing.md,
+    paddingHorizontal: spacing.lg,
+    minHeight: 56,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
+  },
+  qrEntryPressed: { backgroundColor: colors.primarySoft },
   flex: { flex: 1, gap: 2 },
 });

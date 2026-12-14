@@ -818,5 +818,23 @@
   },
   "nearby": {
     "text": "Hozir {{district}}da {{count}} ta usta ishda"
+  },
+  "qrCard": {
+    "title": "Mening QR kartam",
+    "subtitle": "Mijoz skanerlasa, profilingiz ochiladi",
+    "entryHint": "Mijozlarga bering: skanerlab sizni topishadi va yana chaqirishadi",
+    "scan": "Skanerlang: profilim, narxlar va sharhlar",
+    "newMaster": "Yangi usta",
+    "jobs": "{{count}} ta ish",
+    "qrLabel": "Profilga olib boruvchi QR kod",
+    "save": "Rasm qilib saqlash",
+    "shareImage": "Rasmni ulashish",
+    "shareLink": "Havolani ulashish",
+    "linkMessage": "Tuzatdagi profilim: {{url}}",
+    "saved": "Karta galereyaga saqlandi.",
+    "noPermission": "Galereyaga saqlash uchun ruxsat bering (Sozlamalar → Ilovalar → Tuzat).",
+    "saveFailed": "Saqlab bo'lmadi. Qayta urinib ko'ring.",
+    "printHint": "Kartani chop eting va asboblar qutisiga, mashinaga yoki e'lonlarga yopishtiring.",
+    "notVerified": "Profilingiz tasdiqlangach QR karta paydo bo'ladi."
   }
 }

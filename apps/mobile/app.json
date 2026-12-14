@@ -44,6 +44,16 @@
           "resizeMode": "contain",
           "backgroundColor": "#111111"
         }
+      ],
+      "expo-sharing",
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "Tuzat saves your QR card to the gallery.",
+          "savePhotosPermission": "Tuzat saves your QR card to the gallery.",
+          "isAccessMediaLocationEnabled": false,
+          "granularPermissions": ["photo"]
+        }
       ]
     ],
     "scheme": "usta-app",

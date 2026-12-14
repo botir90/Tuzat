@@ -23,3 +23,15 @@ export const topMasterSchema = masterCardSchema.extend({
   categoryName: z.object({ 'uz-Latn': z.string(), 'uz-Cyrl': z.string(), ru: z.string() }),
 });
 export type TopMaster = z.infer<typeof topMasterSchema>;
+
+/** Master's printable QR card: the public profile link and what the card shows. */
+export const masterQrCardSchema = z.object({
+  /** Public profile link (opens the app if installed, otherwise a web page). */
+  url: z.string(),
+  master: masterCardSchema,
+  /** Main trade (the first one the master chose). */
+  categoryName: z
+    .object({ 'uz-Latn': z.string(), 'uz-Cyrl': z.string(), ru: z.string() })
+    .nullable(),
+});
+export type MasterQrCard = z.infer<typeof masterQrCardSchema>;
