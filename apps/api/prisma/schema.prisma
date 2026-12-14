@@ -41,18 +41,18 @@ model User {
   updatedAt    DateTime  @updatedAt
 
   refreshTokens     RefreshToken[]
-  requests          Request[]         @relation("CustomerRequests")
+  requests          Request[]          @relation("CustomerRequests")
   masterProfile     MasterProfile?
-  offers            Offer[]           @relation("MasterOffers")
+  offers            Offer[]            @relation("MasterOffers")
   pushTokens        PushToken[]
-  customerJobs      Job[]             @relation("CustomerJobs")
-  masterJobs        Job[]             @relation("MasterJobs")
-  reviewsGiven      Review[]          @relation("ReviewsGiven")
-  reviewsReceived   Review[]          @relation("ReviewsReceived")
-  complaintsSent    Complaint[]       @relation("ComplaintsSent")
-  chatMessages      ChatMessage[]     @relation("ChatMessagesSent")
-  callsMade         Call[]            @relation("CallsMade")
-  callsReceived     Call[]            @relation("CallsReceived")
+  customerJobs      Job[]              @relation("CustomerJobs")
+  masterJobs        Job[]              @relation("MasterJobs")
+  reviewsGiven      Review[]           @relation("ReviewsGiven")
+  reviewsReceived   Review[]           @relation("ReviewsReceived")
+  complaintsSent    Complaint[]        @relation("ComplaintsSent")
+  chatMessages      ChatMessage[]      @relation("ChatMessagesSent")
+  callsMade         Call[]             @relation("CallsMade")
+  callsReceived     Call[]             @relation("CallsReceived")
   balance           MasterBalance?
   balanceEntries    BalanceEntry[]
   payouts           Payout[]
@@ -60,9 +60,11 @@ model User {
   promoRedemptions  PromoRedemption[]
   appliances        Appliance[]
   savedAddresses    SavedAddress[]
-  favorites         FavoriteMaster[]  @relation("FavoritesOf")
-  favoritedBy       FavoriteMaster[]  @relation("FavoriteMasters")
-  preferredRequests Request[]         @relation("PreferredRequests")
+  favorites         FavoriteMaster[]   @relation("FavoritesOf")
+  favoritedBy       FavoriteMaster[]   @relation("FavoriteMasters")
+  preferredRequests Request[]          @relation("PreferredRequests")
+  telegramLink      TelegramLink?
+  telegramCodes     TelegramLinkCode[]
 }
 
 // ---------- Catalog (M2) ----------
@@ -853,6 +855,28 @@ model RefreshToken {
   expiresAt DateTime
   revokedAt DateTime?
   createdAt DateTime  @default(now())
+
+  @@index([userId])
+}
+
+// ---------- Telegram notifications for masters (M8) ----------
+
+/// A master's Telegram chat that gets new matching requests.
+model TelegramLink {
+  userId   String   @id
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  chatId   String   @unique
+  /// The master can switch messages off (in the app or with /stop in the bot).
+  enabled  Boolean  @default(true)
+  linkedAt DateTime @default(now())
+}
+
+/// One-time code from the app's deep link (t.me/<bot>?start=<code>). Only the hash is stored.
+model TelegramLinkCode {
+  codeHash  String   @id
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
 
   @@index([userId])
 }

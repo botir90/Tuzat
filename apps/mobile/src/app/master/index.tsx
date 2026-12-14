@@ -1,4 +1,4 @@
-import { ChevronRight, Inbox, QrCode as QrCodeIcon } from 'lucide-react-native';
+import { ChevronRight, Inbox, QrCode as QrCodeIcon, Send } from 'lucide-react-native';
 import { Redirect, router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Pressable, RefreshControl, ScrollView, StyleSheet, Switch, View } from 'react-native';
@@ -116,6 +116,23 @@ export default function MasterHome() {
               <AppText variant="label">{t('qrCard.title')}</AppText>
               <AppText variant="caption" color="textSecondary" numberOfLines={2}>
                 {t('qrCard.entryHint')}
+              </AppText>
+            </View>
+            <ChevronRight size={20} color={colors.textMuted} strokeWidth={2} />
+          </Pressable>
+        ) : null}
+        {data?.verificationStatus === 'VERIFIED' ? (
+          <Pressable
+            onPress={() => router.push('/master/telegram')}
+            accessibilityRole="button"
+            accessibilityLabel={t('telegram.title')}
+            style={({ pressed }) => [styles.qrEntry, pressed && styles.qrEntryPressed]}
+          >
+            <Send size={24} color={colors.primary} strokeWidth={2} />
+            <View style={styles.flex}>
+              <AppText variant="label">{t('telegram.title')}</AppText>
+              <AppText variant="caption" color="textSecondary" numberOfLines={2}>
+                {t('telegram.entryHint')}
               </AppText>
             </View>
             <ChevronRight size={20} color={colors.textMuted} strokeWidth={2} />

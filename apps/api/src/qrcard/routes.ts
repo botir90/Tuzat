@@ -26,6 +26,9 @@ export function publicWebBase(env: Env, request: FastifyRequest): string {
 /** The link inside a master's QR code. */
 export const masterProfileLink = (base: string, masterId: string) => `${base}/m/${masterId}`;
 
+/** The "open in the app" link in Telegram messages to masters (a request in the feed). */
+export const masterRequestLink = (base: string, requestId: string) => `${base}/r/${requestId}`;
+
 const escape = (text: string) =>
   text
     .replace(/&/g, '&amp;')
@@ -48,6 +51,8 @@ const TEXTS: Record<
     hint: string;
     notFound: string;
     notFoundText: string;
+    requestTitle: string;
+    requestText: string;
   }
 > = {
   'uz-Latn': {
@@ -62,6 +67,8 @@ const TEXTS: Record<
     hint: 'Ustaga so‘rov yuborish, narx va sharhlarni ko‘rish uchun Tuzat ilovasini oching.',
     notFound: 'Usta topilmadi',
     notFoundText: 'Bu usta hozir Tuzatda ishlamayapti. Ilovada boshqa ustalarni topasiz.',
+    requestTitle: 'Yangi buyurtma',
+    requestText: 'Buyurtmani ko‘rish va taklif yuborish uchun Tuzat ilovasini oching.',
   },
   'uz-Cyrl': {
     title: 'Tuzat устаси',
@@ -75,6 +82,8 @@ const TEXTS: Record<
     hint: 'Устага сўров юбориш, нарх ва шарҳларни кўриш учун Tuzat иловасини очинг.',
     notFound: 'Уста топилмади',
     notFoundText: 'Бу уста ҳозир Tuzatда ишламаяпти. Иловада бошқа усталарни топасиз.',
+    requestTitle: 'Янги буюртма',
+    requestText: 'Буюртмани кўриш ва таклиф юбориш учун Tuzat иловасини очинг.',
   },
   ru: {
     title: 'Мастер Tuzat',
@@ -89,6 +98,8 @@ const TEXTS: Record<
     notFound: 'Мастер не найден',
     notFoundText:
       'Этот мастер сейчас не работает в Tuzat. В приложении вы найдёте других мастеров.',
+    requestTitle: 'Новый заказ',
+    requestText: 'Откройте приложение Tuzat, чтобы посмотреть заказ и отправить предложение.',
   },
 };
 
@@ -107,8 +118,7 @@ function pickLanguage(request: FastifyRequest): Language {
 }
 
 /** "Open in app": an Android intent link falls back to the Play Store when the app is missing. */
-function openAppHref(request: FastifyRequest, masterId: string): string {
-  const path = `masters/${masterId}`;
+function openAppHref(request: FastifyRequest, path: string): string {
   const ua = String(request.headers['user-agent'] ?? '');
   if (/android/i.test(ua)) {
     return `intent://${path}#Intent;scheme=${APP_SCHEME};package=${APP_PACKAGE};S.browser_fallback_url=${encodeURIComponent(PLAY_STORE_URL)};end`;
@@ -271,8 +281,23 @@ export function registerQrCardRoutes(app: FastifyInstance, ctx: AppContext): voi
         ratingAvg: profile.ratingAvg,
         ratingCount: profile.ratingCount,
         completedJobs: profile.completedJobsCount,
-        openHref: openAppHref(request, master.id),
+        openHref: openAppHref(request, `masters/${master.id}`),
       }),
     );
+  });
+
+  /**
+   * Opens a request in the master app (button in Telegram messages). Shows nothing about the
+   * request itself: the app checks that this master may see it.
+   */
+  app.get('/r/:id', async (request, reply) => {
+    const { id } = idParams.parse(request.params);
+    const lang = pickLanguage(request);
+    const t = TEXTS[lang];
+    const openHref = openAppHref(request, `master/request/${encodeURIComponent(id)}`);
+    const body = `<div class="card"><h1>${escape(t.requestTitle)}</h1><p class="muted">${escape(t.requestText)}</p></div>
+<a class="btn primary" href="${escape(openHref)}">${escape(t.open)}</a>
+<a class="btn secondary" href="${escape(PLAY_STORE_URL)}">${escape(t.install)}</a>`;
+    return sendHtml(reply, 200, page(lang, `/r/${encodeURIComponent(id)}`, t.requestTitle, body));
   });
 }

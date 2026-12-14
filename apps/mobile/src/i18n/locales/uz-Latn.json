@@ -56,7 +56,8 @@
     "DISCOUNT_ALREADY_APPLIED": "Bu buyurtmaga chegirma allaqachon qo'llangan.",
     "REFERRAL_NOT_ALLOWED": "Bu kodni kiritib bo'lmaydi: o'z kodingiz yoki birinchi buyurtmangiz allaqachon bo'lgan.",
     "ACTIVE_JOBS": "Avval faol ishni tugating yoki bekor qiling. To'lov ushlab turilgan bo'lsa, u hal bo'lishini kuting.",
-    "SMS_FAILED": "SMS yuborib bo'lmadi. Bir ozdan keyin qayta urinib ko'ring."
+    "SMS_FAILED": "SMS yuborib bo'lmadi. Bir ozdan keyin qayta urinib ko'ring.",
+    "TELEGRAM_OFF": "Telegram xabarlari hozircha ishlamayapti. Keyinroq urinib ko'ring."
   },
   "language": {
     "title": "Tilni tanlang",
@@ -852,5 +853,22 @@
     "meetsYou": "Sizni kutib oladi",
     "meetsMaster": "Ustani kutib oladi",
     "call": "{{name}}ga qo'ng'iroq qilish"
+  },
+  "telegram": {
+    "title": "Telegram xabarlari",
+    "subtitle": "Yangi buyurtmalar Telegramga ham keladi",
+    "entryHint": "Yangi buyurtmalar haqida Telegramda xabar oling",
+    "howTitle": "Telegramni 1 daqiqada ulang",
+    "howText": "\"Telegramni ulash\" ni bosing, Telegram ochiladi. U yerda \"Start\" (yoki \"Boshlash\") tugmasini bosing va shu ilovaga qayting.",
+    "connect": "Telegramni ulash",
+    "openAgain": "Telegramni qayta ochish",
+    "waiting": "Telegramda \"Start\" tugmasini bosing, keyin shu yerga qayting.",
+    "check": "Ulanganini tekshirish",
+    "linkedTitle": "Telegram ulangan ✓",
+    "linkedText": "Sizga mos yangi buyurtma chiqsa, Telegramga qisqa xabar keladi: kasb, tuman, vaqt. Aniq manzil yuborilmaydi.",
+    "toggle": "Telegramga xabar yuborish",
+    "toggleHint": "O'chirsangiz, xabarlar faqat ilovaga keladi",
+    "unlink": "Telegramni uzish",
+    "unavailable": "Telegram xabarlari hali yoqilmagan. Tez orada ishga tushadi."
   }
 }

@@ -23,6 +23,7 @@ import { expireOldRequests } from '../requests/expire';
 import { publicStorageEndpoint } from '../storage/public-endpoint';
 import { assertUpload } from '../storage/uploads';
 import { profileInclude, toMasterProfileDto, toOfferDto } from './dto';
+import { notifyMastersOnTelegram } from '../telegram/service';
 import { dayIndex, monthStart, sumByDay, weekStart } from './earnings';
 
 const idParams = z.object({ id: z.string().min(1) });
@@ -415,6 +416,7 @@ export async function notifyMastersAboutRequest(ctx: AppContext, requestId: stri
       { type: 'feed', requestId },
       { priority: 'high' },
     );
+    await notifyMastersOnTelegram(ctx, [request.preferredMasterId], requestId, 'direct');
     return;
   }
   const masters = await ctx.prisma.masterProfile.findMany({
@@ -438,5 +440,11 @@ export async function notifyMastersAboutRequest(ctx: AppContext, requestId: stri
     { type: 'feed', requestId },
     // Emergencies ring loudly, like a call.
     request.isEmergency ? { priority: 'high', channelId: 'calls' } : {},
+  );
+  await notifyMastersOnTelegram(
+    ctx,
+    masters.map((m) => m.userId),
+    requestId,
+    request.isEmergency ? 'emergency' : 'new',
   );
 }
